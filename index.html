@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnGuide Pro - Trusted Consumer Protection Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#f59e0b',
+                            goldDark: '#d97706',
+                            bgDark: '#070b12',
+                            bgLight: '#f8fafc',
+                            cardDark: '#0f172a',
+                            cardLight: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        /* App Container Border for Desktop View */
+        @media (min-width: 640px) {
+            .app-container {
+                max-width: 480px;
+                border-left: 1px solid #1e293b;
+                border-right: 1px solid #1e293b;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            }
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-slate-900 dark:bg-slate-950 overflow-x-hidden p-0 sm:p-4">
+
+<div class="app-container w-full min-h-screen sm:min-h-[880px] sm:h-[880px] bg-slate-50 dark:bg-[#070b12] text-slate-800 dark:text-slate-100 flex flex-col relative overflow-hidden sm:rounded-3xl transition-all duration-300">
+
+    <!-- AUDIO UTILITY -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'success') {
+                    osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(720, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                } else if (type === 'toggle') {
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.15);
+                } else if (type === 'wrong') {
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch (e) { console.log("Audio API issue."); }
+        }
+    </script>
+
+    <!-- APP HEADER -->
+    <header class="bg-white dark:bg-[#0b111e] border-b border-slate-200 dark:border-slate-900 px-4 py-3 flex items-center justify-between sticky top-0 z-30 transition-all duration-300">
+        <div class="flex items-center space-x-2">
+            <div class="w-9 h-9 bg-gradient-to-tr from-amber-500 to-amber-600 rounded-xl flex items-center justify-center shadow">
+                <i class="fa-solid fa-graduation-cap text-slate-950 text-lg"></i>
+            </div>
+            <div>
+                <h3 class="text-xs font-black text-amber-500 tracking-wider">EARN_GUIDE PRO</h3>
+                <p id="header-sub" class="text-[9px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">100% Safe Policy Guide</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-1.5">
+            <!-- Language Switcher Button -->
+            <button onclick="toggleLanguage()" class="px-2 py-1 text-[11px] font-black rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 active:scale-95 transition-all flex items-center space-x-1" title="भाषा बदलें / Switch Language">
+                <i class="fa-solid fa-language text-sm"></i>
+                <span id="lang-btn-text">EN</span>
+            </button>
+
+            <!-- Theme Changer Button -->
+            <button onclick="toggleTheme()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-800 hover:scale-105 active:scale-95 transition-all" title="थीम बदलें">
+                <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
+            </button>
+
+            <div class="hidden xs:flex bg-emerald-500/10 border border-emerald-500/30 rounded-full px-2 py-0.5 items-center space-x-1">
+                <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
+                <span id="header-badge" class="text-[8px] text-emerald-600 dark:text-emerald-400 font-bold">Safe</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE CONTENT AREA -->
+    <main class="flex-1 overflow-y-auto p-4 pb-24 space-y-5">
+
+        <!-- TAB 1: ARTICLES & GUIDE (HOME) -->
+        <div id="tab-home" class="tab-content space-y-5">
+            
+            <!-- Safe & Compliant Banner -->
+            <div class="bg-gradient-to-r from-emerald-500/10 to-teal-500/5 border border-emerald-500/20 rounded-2xl p-4 relative overflow-hidden transition-all">
+                <div class="relative z-10 max-w-[90%]">
+                    <span id="home-banner-tag" class="bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold uppercase px-2 py-0.5 rounded-full">Play Store Compliant Educational Guide</span>
+                    <h2 id="home-banner-text" class="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-2 leading-relaxed">
+                        यह ऐप किसी भी सट्टेबाज़ी, जमा (deposit), या सशुल्क जुए का समर्थन नहीं करता है। यह केवल एक **उपभोक्ता जागरूकता** प्लेटफार्म है।
+                    </h2>
+                </div>
+                <div class="absolute -right-2 -bottom-2 text-6xl text-emerald-500/10">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+            </div>
+
+            <!-- SEARCH SYSTEM WITH EXPANDED DICTIONARY -->
+            <div class="space-y-2">
+                <label id="search-label" class="text-xs font-bold text-slate-700 dark:text-slate-300">खोजें (Search Topics):</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="articleSearch" placeholder="खोजें (उदा: Freelancing, Survey, Ludo)..." 
+                        oninput="filterArticles()" 
+                        class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl py-3 pl-10 pr-4 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-all">
+                </div>
+            </div>
+
+            <!-- "कैसे काम करता है" & "कमाई कैसे होती है" SECTIONS -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 space-y-3">
+                <h3 id="working-section-title" class="text-xs font-black text-amber-500 uppercase tracking-wider"><i class="fa-solid fa-circle-question mr-1.5"></i>ऑनलाइन अर्निंग इंडस्ट्री: काम की बुनियादी बातें</h3>
+                
+                <div class="border-l-2 border-amber-500 pl-3 py-1 space-y-2">
+                    <div>
+                        <h4 id="work-q1" class="text-xs font-bold text-slate-800 dark:text-slate-100">१. यह कैसे काम करता है (How It Works)?</h4>
+                        <p id="work-a1" class="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
+                            कंपनियां (जैसे सर्वे और ऐप प्रोवाइडर्स) अपने यूजर बेस और डेटा बढ़ाने के लिए अर्निंग प्लेटफॉर्म्स को स्पॉन्सर करती हैं। यह पूरी तरह से विज्ञापनों और सर्वे डेटा के आदान-प्रदान पर आधारित चक्र होता है।
+                        </p>
+                    </div>
+                    <div class="pt-1">
+                        <h4 id="work-q2" class="text-xs font-bold text-slate-800 dark:text-slate-100">२. कमाई कैसे होती है (How Revenue is Generated)?</h4>
+                        <p id="work-a2" class="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
+                            जब आप कोई छोटा टास्क पूरा करते हैं, तो उस विज्ञापन राजस्व (Ad Revenue) का एक हिस्सा आपको कॉइन्स या रिडीम पॉइंट्स के रूप में मिलता है। याद रखें, बिना किसी कौशल (Skill) के केवल क्लिक करके बड़ी कमाई करना संभव नहीं है।
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segment Control for Filter Categories -->
+            <div class="flex bg-slate-200 dark:bg-slate-900 p-1 rounded-xl">
+                <button onclick="switchCategory('all')" id="sec-all" class="sec-btn flex-1 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow">सभी टॉपिक्स</button>
+                <button onclick="switchCategory('pros-cons')" id="sec-pros" class="sec-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">फायदे & नुकसान</button>
+                <button onclick="switchCategory('freelance')" id="sec-free" class="sec-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">फ्रीलांसिंग & स्किल्स</button>
+            </div>
+
+            <!-- ARTICLES CONTAINER (DYNAMICALLY RENDERED FOR TRANS) -->
+            <div class="space-y-4" id="articlesContainer">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- LATEST ARTICLE LINK SECTION -->
+            <div class="bg-gradient-to-tr from-amber-500/10 to-amber-600/5 border border-amber-500/30 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center space-x-2">
+                    <span class="flex h-2.5 w-2.5 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                    </span>
+                    <h3 id="resource-title" class="text-xs font-bold text-slate-800 dark:text-slate-100">नवीनतम सत्यापित लेख और बाहरी संसाधन</h3>
+                </div>
+                <p id="resource-desc" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    यदि आप और भी अधिक विस्तार से, सुरक्षित और बिना निवेश के ऑनलाइन पैसे कमाने के प्रमाणिक तरीकों के बारे में जानना चाहते हैं, तो आप हमारे पार्टनर ब्लॉग की विस्तृत रिपोर्ट पढ़ सकते हैं:
+                </p>
+                <div class="grid grid-cols-5 gap-2">
+                    <a href="https://onlinepaisekaisekamaye.com/" target="_blank" rel="noopener noreferrer" id="resource-btn" 
+                       class="col-span-4 block bg-slate-900 hover:bg-slate-950 dark:bg-amber-500 dark:hover:bg-amber-600 text-amber-500 dark:text-slate-950 text-center font-bold text-xs py-3 rounded-xl transition shadow hover:-translate-y-0.5 transform">
+                        <i class="fa-solid fa-square-arrow-up-right mr-1.5"></i> ऑनलाइन पैसे कैसे कमाए - लेख देखें
+                    </a>
+                    <button onclick="copyResourceLink()" title="Copy Link" class="col-span-1 bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-amber-500 transition">
+                        <i class="fa-regular fa-copy text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRIVACY & DISCLAIMER BOTTOM BOX -->
+            <div class="bg-slate-100 dark:bg-slate-950 rounded-2xl p-4 space-y-3 text-[10px] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-900">
+                <div>
+                    <h4 id="privacy-title" class="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">🔒 गोपनीयता नीति (Privacy Policy)</h4>
+                    <p id="privacy-desc" class="mt-1 leading-normal">
+                        यह ऐप आपके किसी भी प्रकार के व्यक्तिगत या संवेदनशील डेटा (जैसे पासवर्ड, वित्तीय क्रेडेंशियल्स) को संचित या साझा नहीं करता है। सभी विश्लेषण केवल स्थानीय तौर पर शैक्षणिक उद्देश्य से प्रदर्शित होते हैं।
+                    </p>
+                </div>
+                <div class="border-t border-slate-200 dark:border-slate-900 pt-2">
+                    <h4 id="disclaimer-title" class="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">⚠️ अस्वीकरण (Disclaimer)</h4>
+                    <p id="disclaimer-desc" class="mt-1 leading-normal">
+                        यह एप्लीकेशन केवल एक गाइड है और इसका किसी गेमिंग प्लेटफार्म के साथ प्रायोजन नहीं है। यहाँ दी गई जानकारी स्वतंत्र सांख्यिकीय शोध पर आधारित है। सशुल्क खेलों में वित्तीय जोखिम निहित है।
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 2: INTERACTIVE SAFETY IQ QUIZ & STATISTICAL CALCULATOR -->
+        <div id="tab-quiz" class="tab-content space-y-5 hidden">
+            
+            <!-- Quiz Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 id="quiz-header-title" class="text-xs font-black text-slate-800 dark:text-slate-100">सुरक्षा परीक्षण क्विज़ (Safety IQ Quiz)</h3>
+                    <!-- Countdown Timer UI -->
+                    <div id="quiz-timer-box" class="bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 px-2.5 py-0.5 rounded-full font-bold text-[10px] flex items-center space-x-1">
+                        <i class="fa-solid fa-hourglass-half animate-spin"></i>
+                        <span id="quiz-timer">समय: 15s</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center text-[10px] text-slate-400">
+                    <span id="quiz-progress-text">प्रश्न 1 of 4</span>
+                    <span id="quiz-score-badge" class="bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 rounded-full font-extrabold">स्कोर: 0</span>
+                </div>
+
+                <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                    <div id="quiz-bar" class="bg-amber-500 h-full w-[25%] transition-all duration-300"></div>
+                </div>
+
+                <!-- Active Question Container -->
+                <div class="space-y-4 pt-1">
+                    <h4 id="quiz-question" class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                        -
+                    </h4>
+
+                    <div class="space-y-2" id="quiz-options">
+                        <!-- Filled via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Quiz Reset / Result Box -->
+                <div id="quiz-result-box" class="hidden text-center space-y-3 p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-900 rounded-xl">
+                    <i class="fa-solid fa-trophy text-4xl text-amber-500"></i>
+                    <h4 class="text-xs font-black text-slate-800 dark:text-slate-100" id="quiz-result-title">बहुत बढ़िया प्रयास!</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-normal" id="quiz-result-desc">
+                        -
+                    </p>
+                    <button id="quiz-retry-btn" onclick="resetQuiz()" class="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs rounded-lg transition">
+                        पुनः प्रयास करें
+                    </button>
+                </div>
+            </div>
+
+            <!-- INCOME CALCULATOR WIDGET -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-calculator text-amber-500 text-base"></i>
+                    <h3 id="calc-title" class="text-xs font-black text-slate-800 dark:text-slate-100">सांख्यिकीय कमाई अनुमानक (Income Calculator)</h3>
+                </div>
+                <p id="calc-desc" class="text-[11px] text-slate-400 leading-relaxed">
+                    यह गणना स्वतंत्र सांख्यिकी के आधार पर गेमिंग और टास्क श्रेणियों में संभावित कमाई और समय का विश्लेषण प्रस्तुत करती है:
+                </p>
+
+                <div class="space-y-3 pt-1">
+                    <div class="space-y-1">
+                        <label id="calc-genre-label" class="text-[10px] text-slate-400 uppercase block font-semibold">गेमिंग/टास्क वर्ग चुनें</label>
+                        <select id="calcGenre" onchange="runCalculation()" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none">
+                            <!-- Options rendered dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-900">
+                            <span id="calc-est-pay-lbl" class="text-[9px] text-slate-400 block uppercase">अनुमानित आय/दिन</span>
+                            <span id="estPay" class="font-extrabold text-emerald-500 text-xs">₹10 - ₹40</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-900">
+                            <span id="calc-est-risk-lbl" class="text-[9px] text-slate-400 block uppercase">वित्तीय जोखिम</span>
+                            <span id="estRisk" class="font-extrabold text-emerald-500 text-xs">शून्य</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 3: BENIGN MINI-GAME FOR ENGAGEMENT (SPEED MATH RUSH) -->
+        <div id="tab-game" class="tab-content space-y-4 hidden">
+            <div class="space-y-1">
+                <h3 id="game-headline" class="text-sm font-bold text-slate-800 dark:text-slate-100">मस्तिष्क गेम: स्पीड मैथ रश (Speed Math Rush) 🧠</h3>
+                <p id="game-desc" class="text-xs text-slate-500 dark:text-slate-400">
+                    अपने गणितीय कौशल का परीक्षण करें! खेल को पूरा करने और उच्च स्कोर बनाने के लिए सही जवाबों पर तेज़ी से टैप करें।
+                </p>
+            </div>
+
+            <!-- GAME STATION CONTAINER -->
+            <div class="bg-gradient-to-tr from-slate-900 to-slate-950 text-white rounded-2xl p-5 border border-slate-800 relative overflow-hidden flex flex-col justify-between h-[340px]">
+                
+                <!-- Game Info Panel -->
+                <div class="flex justify-between items-center z-10">
+                    <div class="text-xs">
+                        <span id="game-score-lbl" class="text-slate-400 block uppercase">SCORE</span>
+                        <span id="game-score" class="text-xl font-black text-amber-500">0</span>
+                    </div>
+                    <div class="text-xs text-right">
+                        <span id="game-timer-lbl" class="text-slate-400 block uppercase font-bold text-[9px] text-rose-400">TIME LEFT</span>
+                        <span id="game-timer" class="text-xl font-black text-rose-500">30s</span>
+                    </div>
+                </div>
+
+                <!-- Equation Area -->
+                <div id="game-playground" class="my-auto text-center z-10 py-6">
+                    <p id="game-instruction" class="text-xs text-amber-400 font-bold mb-2">शुरू करने के लिए नीचे बटन दबाएं!</p>
+                    <h2 id="game-equation" class="text-3xl font-black tracking-widest text-white">READY?</h2>
+                </div>
+
+                <!-- Answer Buttons -->
+                <div id="game-controls" class="grid grid-cols-2 gap-3 z-10">
+                    <button onclick="startGame()" id="game-start-btn" class="col-span-2 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs rounded-xl shadow-lg transition">
+                        गेम शुरू करें
+                    </button>
+                    <!-- Simulated True/False game buttons -->
+                    <button onclick="submitGameAnswer(true)" id="game-true-btn" class="hidden py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs rounded-xl transition shadow">
+                        सही (✓)
+                    </button>
+                    <button onclick="submitGameAnswer(false)" id="game-false-btn" class="hidden py-3 bg-rose-500 hover:bg-rose-500 text-white font-black text-xs rounded-xl transition shadow">
+                        गलत (✗)
+                    </button>
+                </div>
+
+                <!-- Decorative grid layout -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b1a_1px,transparent_1px),linear-gradient(to_bottom,#1e293b1a_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none"></div>
+            </div>
+
+            <!-- IQ Power Rewards Counter -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🏆</span>
+                    <div>
+                        <h4 id="iq-score-title" class="text-xs font-bold text-slate-800 dark:text-slate-100">मस्तिष्क आईक्यू पॉइंट्स (Virtual IQ Points)</h4>
+                        <p id="iq-score-desc" class="text-[9px] text-slate-400">यह स्कोर विशुद्ध मनोरंजन और आपके विश्लेषणात्मक सुधार के लिए है।</p>
+                    </div>
+                </div>
+                <span id="best-iq-score" class="bg-amber-500 text-slate-950 font-black px-3 py-1 text-xs rounded-lg shadow-sm">Best: 0</span>
+            </div>
+
+        </div>
+
+        <!-- TAB 4: ADVOCACY CHATBOT (VIRTUAL ADVISOR) -->
+        <div id="tab-chatbot" class="tab-content space-y-4 hidden flex flex-col h-[580px]">
+            <div class="flex items-center justify-between">
+                <h3 id="bot-panel-title" class="text-sm font-bold text-slate-800 dark:text-slate-300">वर्चुअल सलाहकार (Virtual Advisor)</h3>
+                <span id="bot-active-status" class="text-[10px] text-emerald-500 font-bold">24/7 Active Security</span>
+            </div>
+
+            <!-- Chat screen box -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex-1 flex flex-col justify-between overflow-hidden">
+                <!-- Chat header -->
+                <div class="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-850 p-3 flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-8 h-8 bg-amber-500 rounded-xl flex items-center justify-center text-slate-950 font-bold">
+                            <i class="fa-solid fa-user-shield text-sm"></i>
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 border border-slate-100 dark:border-slate-950 rounded-full animate-pulse"></span>
+                    </div>
+                    <div>
+                        <h4 id="bot-chat-header" class="text-xs font-bold text-slate-800 dark:text-slate-100">वर्चुअल सलाहकार</h4>
+                        <p id="bot-chat-sub" class="text-[9px] text-slate-500 dark:text-slate-400">प्ले स्टोर गाइडेंस और उपभोक्ता अधिकार एक्सपर्ट</p>
+                    </div>
+                </div>
+
+                <!-- Chat Messages Screen -->
+                <div id="chatLog" class="flex-1 overflow-y-auto p-3.5 space-y-3 flex flex-col text-xs">
+                    <!-- Loaded dynamically in correct language -->
+                </div>
+
+                <!-- Chat Tray -->
+                <div class="bg-slate-50 dark:bg-[#070b12] border-t border-slate-200 dark:border-slate-850 p-2 flex items-center space-x-2">
+                    <input type="text" id="chatInput" placeholder="ऐप का नाम या सवाल यहाँ पूछें..." 
+                        class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-500" 
+                        onkeydown="if(event.key === 'Enter') dispatchChat()">
+                    <button onclick="dispatchChat()" class="w-9 h-9 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl flex items-center justify-center text-sm transition font-bold">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: FAQs & RULES -->
+        <div id="tab-laws" class="tab-content space-y-4 hidden">
+            <h3 id="faq-headline" class="text-sm font-bold text-slate-800 dark:text-slate-300">अक्सर पूछे जाने वाले सवाल (FAQs) & नीतियां ⚖️</h3>
+
+            <!-- FAQ Collapsible Section (Rendered dynamically) -->
+            <div class="space-y-2.5" id="faqsContainer">
+                <!-- FAQ list dynamic injection -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- BOTTOM TAB NAVIGATION -->
+    <nav class="bg-white/95 dark:bg-[#0b111e]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-900 absolute bottom-0 left-0 right-0 h-16 flex justify-around items-center px-1 z-30 transition-all">
+        
+        <button onclick="changeScreen('home')" id="nav-home" class="flex flex-col items-center justify-center space-y-1 w-12 text-amber-500">
+            <i class="fa-solid fa-book-open text-base"></i>
+            <span id="nav-lbl-home" class="text-[8px] font-black tracking-tight">गाइड</span>
+        </button>
+
+        <button onclick="changeScreen('quiz')" id="nav-quiz" class="flex flex-col items-center justify-center space-y-1 w-12 text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-shield-halved text-base"></i>
+            <span id="nav-lbl-quiz" class="text-[8px] font-black tracking-tight">परीक्षण</span>
+        </button>
+
+        <button onclick="changeScreen('game')" id="nav-game" class="flex flex-col items-center justify-center space-y-1 w-12 text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-gamepad text-base"></i>
+            <span id="nav-lbl-game" class="text-[8px] font-black tracking-tight">मस्तिष्क गेम</span>
+        </button>
+
+        <button onclick="changeScreen('chatbot')" id="nav-chatbot" class="flex flex-col items-center justify-center space-y-1 w-12 text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-user-shield text-base"></i>
+            <span id="nav-lbl-bot" class="text-[8px] font-black tracking-tight">सलाहकार</span>
+        </button>
+
+        <button onclick="changeScreen('laws')" id="nav-laws" class="flex flex-col items-center justify-center space-y-1 w-12 text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-scale-balanced text-base"></i>
+            <span id="nav-lbl-laws" class="text-[8px] font-black tracking-tight">FAQs & नियम</span>
+        </button>
+    </nav>
+
+</div>
+
+<!-- CUSTOM TOAST NOTIFICATION -->
+<div id="toast" class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-amber-500/30 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-0 pointer-events-none text-xs">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-amber-500"></i>
+    <span id="toastMsg">सफलतापूर्वक!</span>
+</div>
+
+<!-- CLIENT HANDLERS AND COMPONENT MOTIONS -->
+<script>
+    let currentLang = 'hi'; // Default Language Set to Hindi (hi / en)
+    let activeCategory = 'all';
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizTimer = null;
+    let quizSecondsLeft = 15;
+
+    // Mini Math Game Variables
+    let gameScore = 0;
+    let gameHighScore = 0;
+    let gameTimerInterval = null;
+    let gameSecondsLeft = 30;
+    let currentAnswer = false;
+    let isGameRunning = false;
+
+    // Bilingual Vocabulary Dictionary
+    const dictionary = {
+        en: {
+            app_sub: "100% Safe Policy Guide",
+            badge: "Safe Policy",
+            home_banner_tag: "PLAY STORE COMPLIANT EDUCATIONAL GUIDE",
+            home_banner_text: "This app does not support any kind of betting, deposits, or paid gambling. It is entirely a consumer awareness platform.",
+            search_label: "Search Topics:",
+            search_placeholder: "Search earning methods, apps, or policies (e.g., Freelancing, Survey, Ludo)...",
+            working_section_title: "Online Earning Industry: Fundamental Workings",
+            work_q1: "1. How does it work (How It Works)?",
+            work_a1: "Companies (like survey providers and app testing sponsors) partner with earning platforms to expand user metrics. It operates completely on advertising and survey data exchange.",
+            work_q2: "2. How is revenue generated (How Revenue is Generated)?",
+            work_a2: "When you complete microtasks, a portion of the advertisement revenue is shared back with you as redeemable coins. Note: Significant earnings require skills, not just microclicks.",
+            category_all: "All Topics",
+            category_pros: "Pros & Cons",
+            category_free: "Freelance & Skills",
+            resource_title: "Latest Verified Articles & External Resources",
+            resource_desc: "If you wish to explore authentic, safe, and zero-investment earning paths in depth, read our partner blog's comprehensive report:",
+            resource_btn: "How to Earn Money Online - Read Article",
+            privacy_title: "🔒 Privacy Policy",
+            privacy_desc: "This app does not collect, compile, or share any personal or sensitive user data (passwords, bank details). All analysis is done locally for educational purposes.",
+            disclaimer_title: "⚠️ Disclaimer",
+            disclaimer_desc: "This application is purely an educational guide. It is not sponsored by, or associated with, any gaming platforms. All information is based on statistical research. Pay-to-play involves financial risk.",
+            quiz_header_title: "Safety IQ Quiz",
+            quiz_timer: "Time: ",
+            quiz_score: "Score: ",
+            quiz_progress: "Question ",
+            quiz_progress_of: " of ",
+            quiz_result_good: "Great Attempt!",
+            quiz_retry: "Try Again",
+            calc_title: "Statistical Income Calculator",
+            calc_desc: "These calculations present potential monthly earning figures and safety ratings based on average user data in India:",
+            calc_genre_label: "Choose Earning Category",
+            calc_est_pay: "Est. Earnings / Day",
+            calc_est_risk: "Financial Risk",
+            game_headline: "Brain Game: Speed Math Rush 🧠",
+            game_desc: "Test your calculation skills! Fast-tap correct/incorrect equations to maintain a high streak under time pressure.",
+            game_score_lbl: "SCORE",
+            game_timer_lbl: "TIME LEFT",
+            game_instruction: "Tap the button below to start!",
+            game_start: "Start Game",
+            game_true: "Correct (✓)",
+            game_false: "Incorrect (✗)",
+            game_ready: "READY?",
+            iq_score_title: "Virtual IQ Points",
+            iq_score_desc: "This score is purely for analytics training and cognitive entertainment.",
+            best_score: "Best: ",
+            bot_panel_title: "Virtual Advisor",
+            bot_active: "24/7 Active Shield",
+            bot_header: "Virtual Advisor",
+            bot_sub: "Play Store Policies & Consumer Rights Expert",
+            bot_placeholder: "Ask about any app or safety query here...",
+            bot_intro: "Hello! I am your Virtual Advisor on Indian digital consumer rights and safe online income methods. Ask me whether any app is safe or a scam (e.g., 'Is Zupee safe?', 'Are color prediction apps real?').",
+            faq_headline: "Frequently Asked Questions (FAQs) & Policies ⚖️",
+            toast_success: "Success!",
+            toast_error: "Caution!",
+            toast_copied: "Link copied to clipboard!",
+            nav_home: "Guide",
+            nav_quiz: "Safety Quiz",
+            nav_game: "Brain Game",
+            nav_bot: "Advisor",
+            nav_laws: "FAQs & Rules",
+            help_btn: "Was this helpful?",
+            help_btn_voted: "Yes, this was helpful!"
+        },
+        hi: {
+            app_sub: "100% सुरक्षित पॉलिसी गाइड",
+            badge: "प्ले स्टोर सम्मत",
+            home_banner_tag: "प्ले स्टोर प्रमाणित शैक्षणिक गाइड",
+            home_banner_text: "यह ऐप किसी भी सट्टेबाज़ी, जमा (deposit), या सशुल्क जुए का समर्थन नहीं करता है। यह केवल एक **उपभोक्ता जागरूकता** प्लेटफार्म है।",
+            search_label: "खोजें (Search Topics):",
+            search_placeholder: "कमाई तरीके, ऐप्स, या नीतियां खोजें (उदा: Freelancing, Survey, Ludo)...",
+            working_section_title: "ऑनलाइन अर्निंग इंडस्ट्री: काम की बुनियादी बातें",
+            work_q1: "१. यह कैसे काम करता है (How It Works)?",
+            work_a1: "कंपनियां (जैसे सर्वे और ऐप प्रोवाइडर्स) अपने यूजर बेस और डेटा बढ़ाने के लिए अर्निंग प्लेटफॉर्म्स को स्पॉन्सर करती हैं। यह पूरी तरह से विज्ञापनों और सर्वे डेटा के आदान-प्रदान पर आधारित चक्र होता है।",
+            work_q2: "२. कमाई कैसे होती है (How Revenue is Generated)?",
+            work_a2: "जब आप कोई छोटा टास्क पूरा करते हैं, तो उस विज्ञापन राजस्व (Ad Revenue) का एक हिस्सा आपको कॉइन्स या रिडीम पॉइंट्स के रूप में मिलता है। याद रखें, बिना किसी कौशल (Skill) के केवल क्लिक करके बड़ी कमाई करना संभव नहीं है।",
+            category_all: "सभी टॉपिक्स",
+            category_pros: "फायदे & नुकसान",
+            category_free: "फ्रीलांसिंग & स्किल्स",
+            resource_title: "नवीनतम सत्यापित लेख और बाहरी संसाधन",
+            resource_desc: "यदि आप और भी अधिक विस्तार से, सुरक्षित और बिना निवेश के ऑनलाइन पैसे कमाने के प्रमाणिक तरीकों के बारे में जानना चाहते हैं, तो आप हमारे पार्टनर ब्लॉग की विस्तृत रिपोर्ट पढ़ सकते हैं:",
+            resource_btn: "ऑनलाइन पैसे कैसे कमाए - लेख देखें",
+            privacy_title: "🔒 गोपनीयता नीति (Privacy Policy)",
+            privacy_desc: "यह ऐप आपके किसी भी प्रकार के व्यक्तिगत या संवेदनशील डेटा (जैसे पासवर्ड, वित्तीय क्रेडेंशियल्स) को संचित या साझा नहीं करता है। सभी विश्लेषण केवल स्थानीय तौर पर शैक्षणिक उद्देश्य से प्रदर्शित होते हैं।",
+            disclaimer_title: "⚠️ अस्वीकरण (Disclaimer)",
+            disclaimer_desc: "यह एप्लीकेशन केवल एक गाइड है और इसका किसी गेमिंग प्लेटफार्म के साथ प्रायोजन नहीं है। यहाँ दी गई जानकारी स्वतंत्र सांख्यिकीय शोध पर आधारित है। सशुल्क खेलों में वित्तीय जोखिम निहित है।",
+            quiz_header_title: "सुरक्षा परीक्षण क्विज़ (Safety IQ Quiz)",
+            quiz_timer: "समय: ",
+            quiz_score: "स्कोर: ",
+            quiz_progress: "प्रश्न ",
+            quiz_progress_of: " of ",
+            quiz_result_good: "बहुत बढ़िया प्रयास!",
+            quiz_retry: "पुनः प्रयास करें",
+            calc_title: "सांख्यिकीय कमाई अनुमानक (Income Calculator)",
+            calc_desc: "यह गणना स्वतंत्र सांख्यिकी के आधार पर गेमिंग और टास्क श्रेणियों में संभावित कमाई और समय का विश्लेषण प्रस्तुत करती है:",
+            calc_genre_label: "गेमिंग/टास्क वर्ग चुनें",
+            calc_est_pay: "अनुमानित आय/दिन",
+            calc_est_risk: "वित्तीय जोखिम",
+            game_headline: "मस्तिष्क गेम: स्पीड मैथ रश (Speed Math Rush) 🧠",
+            game_desc: "अपने गणितीय कौशल का परीक्षण करें! खेल को पूरा करने और उच्च स्कोर बनाने के लिए सही जवाबों पर तेज़ी से टैप करें।",
+            game_score_lbl: "स्कोर",
+            game_timer_lbl: "समय शेष",
+            game_instruction: "शुरू करने के लिए नीचे बटन दबाएं!",
+            game_start: "गेम शुरू करें",
+            game_true: "सही (✓)",
+            game_false: "गलत (✗)",
+            game_ready: "तैयार?",
+            iq_score_title: "मस्तिष्क आईक्यू पॉइंट्स (Virtual IQ Points)",
+            iq_score_desc: "यह स्कोर विशुद्ध मनोरंजन और आपके विश्लेषणात्मक सुधार के लिए है।",
+            best_score: "बेस्ट: ",
+            bot_panel_title: "वर्चुअल सलाहकार",
+            bot_active: "24/7 सक्रिय सुरक्षा",
+            bot_header: "वर्चुअल सलाहकार",
+            bot_sub: "प्ले स्टोर गाइडेंस और उपभोक्ता अधिकार एक्सपर्ट",
+            bot_placeholder: "ऐप का नाम या सवाल यहाँ पूछें...",
+            bot_intro: "नमस्ते! मैं आपका **वर्चुअल सलाहकार** हूँ। किसी भी अर्निंग गेम या ऑनलाइन दावों की प्रामाणिकता और सुरक्षा जांचना चाहते हैं? उसका नाम यहाँ लिखकर पूछें (उदा: \"Zupee लूडो सुरक्षित है?\", \"क्या कलर प्रेडिक्शन फ्रॉड है?\").",
+            faq_headline: "अक्सर पूछे जाने वाले सवाल (FAQs) & नीतियां ⚖️",
+            toast_success: "सफलतापूर्वक!",
+            toast_error: "चेतावनी!",
+            toast_copied: "लिंक क्लिपबोर्ड पर कॉपी हो गया!",
+            nav_home: "गाइड",
+            nav_quiz: "परीक्षण",
+            nav_game: "मस्तिष्क गेम",
+            nav_bot: "सलाहकार",
+            nav_laws: "FAQs & नियम",
+            help_btn: "जानकारी उपयोगी लगी?",
+            help_btn_voted: "हाँ, यह उपयोगी थी!"
+        }
+    };
+
+    const articlesData = {
+        en: [
+            {
+                id: "art1",
+                type: "pros-cons",
+                keywords: "ludo casual zupee board games gaming rules",
+                title: "Online Ludo: Unbiased Review and Safety Laws",
+                desc: "Platforms like Zupee and Winzo use RNG (Random Number Generator). While legally recognized as skill-based games in some regions, players face critical risks of financial loss.",
+                pros: "Simple rules, fast gameplay, and regular free entry tournaments.",
+                cons: "Highly addictive nature, financial exposure risk, and flat 30% TDS.",
+                safety: "Safety Rating: 6/10"
+            },
+            {
+                id: "art2",
+                type: "pros-cons",
+                keywords: "survey task rewards mrewards points apps free rewards",
+                title: "mRewards & Microtask Apps: A Reality Check",
+                desc: "mRewards-type applications grant coins to try free games or answer sponsored surveys. They are safe and zero-investment, but have a low reward-to-effort yield.",
+                pros: "Absolute zero-investment, safe to explore, flexible withdrawal payouts.",
+                cons: "Low earning rates (approx ₹15-₹40 daily), heavy battery and data usage.",
+                safety: "Safety Rating: 9.5/10"
+            },
+            {
+                id: "art3",
+                type: "freelance",
+                keywords: "freelancing writing content creation skills fiverr upwork translation design",
+                title: "Freelancing: Generating Stable, Zero-Risk Income",
+                desc: "By utilizing actual skills like translation, graphic design, proofreading, and copywriting on Fiverr or Upwork, users build permanent sustainable online careers without financial investments.",
+                pros: "High earning upside, zero entry fees, develops modern industry skills.",
+                cons: "Requires dedication, high skill levels, and initially takes time to lock clients.",
+                safety: "Safety Rating: 10/10"
+            },
+            {
+                id: "art4",
+                type: "freelance",
+                keywords: "captcha entry typing online data entry scam truth fiverr fake",
+                title: "The Captcha Typing Job Trap: Avoid Security Scams",
+                desc: "Countless advertisements claim heavy daily payout for simply typing Captcha codes. Research confirms over 95% of these sites are fraudulent schemes requesting upfront 'registration' fees.",
+                pros: "None. These websites offer highly repetitive work with payout blockades.",
+                cons: "Demands advance deposit fees under fake tags, causing loss of hard-earned money.",
+                safety: "Danger Level: Extremely High"
+            }
+        ],
+        hi: [
+            {
+                id: "art1",
+                type: "pros-cons",
+                keywords: "ludo casual zupee board games gaming rules",
+                title: "ऑनलाइन लूडो: निष्पक्ष समीक्षा और सुरक्षा नियम",
+                desc: "Zupee और Winzo जैसे लूडो प्लेटफार्म्स RNG (रैंडम नंबर जनरेटर) तकनीक का इस्तेमाल करते हैं। हालांकि ये कानूनी रूप से मान्य हैं, पर खिलाड़ियों को वित्तीय नुकसान का भारी जोखिम रहता है।",
+                pros: "आसान और त्वरित गेमप्ले नियम, मुफ़्त प्रवेश टूर्नामेंट्स की नियमित उपलब्धता।",
+                cons: "अत्यधिक मानसिक लत लगना, बड़े वित्तीय नुकसान की संभावना, और 30% टीडीएस कर कटौती।",
+                safety: "सुरक्षा रेटिंग: 6/10"
+            },
+            {
+                id: "art2",
+                type: "pros-cons",
+                keywords: "survey task rewards mrewards points apps free rewards",
+                title: "mRewards और टास्क ऐप्स: वास्तविकता की जांच",
+                desc: "mRewards जैसे ऐप यूज़र्स को नए गेम इंस्टॉल करने या छोटे सर्वे भरने पर रिवॉर्ड कॉइन्स देते हैं। यह 100% मुफ्त और सुरक्षित है, लेकिन कमाई की गति अत्यंत धीमी होती है।",
+                pros: "शून्य निवेश की आवश्यकता, कोई वित्तीय जोखिम नहीं, आसान उपहार कार्ड/UPI निकासी।",
+                cons: "अत्यधिक धीमी कमाई (₹15-₹40 प्रतिदिन), अधिक मोबाइल डेटा और समय खर्च होना।",
+                safety: "सुरक्षा रेटिंग: 9.5/10"
+            },
+            {
+                id: "art3",
+                type: "freelance",
+                keywords: "freelancing writing content creation skills fiverr upwork translation design",
+                title: "घर बैठे फ्रीलांसिंग: वास्तविक व स्थायी कौशल-आधारित आय",
+                desc: "Fiverr, Upwork और Freelancer जैसे मंचों पर अनुवाद (Translation), डिजाइन, डेटा एंट्री और लेख लिखकर यूज़र्स बिना किसी निवेश के वास्तविक पेशेवर आय अर्जित करते हैं।",
+                pros: "असीमित कमाई की संभावना, शून्य निवेश, भविष्य के उपयोगी कौशल विकसित करना।",
+                cons: "कड़े अनुशासन की आवश्यकता, विशेष कौशल की मांग, और प्रारंभिक ग्राहक मिलने में देरी।",
+                safety: "सुरक्षा रेटिंग: 10/10"
+            },
+            {
+                id: "art4",
+                type: "freelance",
+                keywords: "captcha entry typing online data entry scam truth fiverr fake",
+                title: "कैप्चा एंट्री जॉब्स (Captcha Entry): विज्ञापनों के धोखे से सावधान",
+                desc: "इन्टरनेट पर हज़ारों विज्ञापन 'कैप्चा टाइप करके रोज़ाना कमाएं' का दावा करते हैं। जांच से पता चला है कि 95% से अधिक वेबसाइटें विथड्रॉल के समय सुरक्षा शुल्क मांगकर धोखाधड़ी करती हैं।",
+                pros: "कुछ नहीं। ये केवल आपका समय बर्बाद करते हैं और भुगतान कभी जारी नहीं करते।",
+                cons: "रजिस्ट्रेशन शुल्क के नाम पर जबरन पैसे ऐंठना, अंततः कोई भुगतान न मिलना।",
+                safety: "खतरा स्तर: बहुत अधिक"
+            }
+        ]
+    };
+
+    const quizData = {
+        en: [
+            {
+                q: "If an app sends an APK file via WhatsApp claiming a free ₹500 instant sign-up bonus, what is the safest action?",
+                o: ["Install it immediately to claim the ₹500 free credit.", "Delete the file, as unauthorized external APKs often contain malware."],
+                ans: 1,
+                exp: "Downloading APKs from outside the official Google Play Store is highly dangerous."
+            },
+            {
+                q: "As per Indian tax laws (Section 194BA), what tax percentage is levied on 'Net Winnings' at the time of withdrawal?",
+                o: ["Only 5% nominal service tax.", "Flat 30% TDS deducted automatically during withdrawals."],
+                ans: 1,
+                exp: "The government imposes a flat 30% TDS on net profit margins won from online games."
+            },
+            {
+                q: "What is the statistical reality of 'Aviator' or 'Color Prediction' applications?",
+                o: ["They are premium, legal skill games.", "They are rigged algorithmic scams designed to trigger fast financial losses."],
+                ans: 1,
+                exp: "These games lure you with small initial wins, then drain your money using controlled algorithms."
+            },
+            {
+                q: "What is the consensus of safety experts regarding depositing your own cash in earning apps?",
+                o: ["Deposit high sums early to boost winnings.", "Never deposit your own money; rely only on free entry and educational versions."],
+                ans: 1,
+                exp: "Avoiding real money deposit is the only guaranteed way to stay safe from financial loss."
+            }
+        ],
+        hi: [
+            {
+                q: "यदि कोई अज्ञात ऐप व्हाट्सएप पर एपीके (APK) फाइल भेजकर ₹500 बोनस का दावा करे, तो आपको क्या करना चाहिए?",
+                o: ["तुरंत इंस्टॉल करें क्योंकि ₹500 मुफ़्त मिल रहे हैं।", "फाइल को डिलीट करें, क्योंकि यह दुर्भावनापूर्ण मालवेयर हो सकता है।"],
+                ans: 1,
+                exp: "प्ले स्टोर के बाहर से असुरक्षित एपीके डाउनलोड करना आपके फोन डेटा के लिए बेहद रिस्की है।"
+            },
+            {
+                q: "भारतीय आयकर कानून (Section 194BA) के अनुसार ऑनलाइन गेमिंग से हुई शुद्ध जीत पर कितना प्रतिशत टीडीएस (TDS) कटता है?",
+                o: ["केवल 5% सामान्य कर।", "सीधे 30% टीडीएस नकद निकासी पर स्वतः कट जाता है।"],
+                ans: 1,
+                exp: "भारत सरकार शुद्ध मुनाफे पर विथड्रॉल के वक्त 30% का सीधा कर काटती है।"
+            },
+            {
+                q: "चमकदार विज्ञापनों में दिखाया जाने वाला 'एविएटर (Aviator)' और 'कलर प्रेडिक्शन' असल में क्या है?",
+                o: ["यह कौशल आधारित वास्तविक खेल है।", "यह पूरी तरह से नियंत्रित एल्गोरिद्म वाले वित्तीय धोखे हैं।"],
+                ans: 1,
+                exp: "ये ऐप केवल शुरुआत में जीतने देते हैं और फिर जानबूझकर आपको भारी वित्तीय नुकसान में धकेलते हैं।"
+            },
+            {
+                q: "खेलने के लिए अपनी जेब से पैसे लगाने (Money Deposit) के बारे में सुरक्षा विशेषज्ञों की क्या सलाह है?",
+                o: ["हमेशा अधिक मात्रा में डिपॉजिट करके खेलना चाहिए।", "कभी भी पैसा डिपॉजिट न करें; हमेशा मुफ़्त या ट्रायल विकल्प खेलें।"],
+                ans: 1,
+                exp: "जेब से नुकसान और लत से बचने का यही एकमात्र सुरक्षित तरीका है।"
+            }
+        ]
+    };
+
+    const calcData = {
+        en: {
+            genres: [
+                { val: "Task", text: "Free Rewards Apps (No Investment)" },
+                { val: "Casual", text: "Casual Skill Games (Ludo, Carrom)" },
+                { val: "Freelance", text: "Skill-Based Freelancing (Translation/Design)" }
+            ],
+            results: {
+                Task: { pay: "₹10 - ₹40 / day", risk: "Zero (Free to play)" },
+                Casual: { pay: "Unpredictable (Loss expected)", risk: "Very High (Highly Addictive)" },
+                Freelance: { pay: "₹200 - ₹1200 / day", risk: "Zero (Asset skill based)" }
+            }
+        },
+        hi: {
+            genres: [
+                { val: "Task", text: "फ्री रिवार्ड्स ऐप्स (बिना किसी निवेश के)" },
+                { val: "Casual", text: "कैजुअल गेम्स (लूडो, कैरम)" },
+                { val: "Freelance", text: "कौशल आधारित फ्रीलांसिंग (लेखन/अनुवाद)" }
+            ],
+            results: {
+                Task: { pay: "₹10 - ₹40 / प्रतिदिन", risk: "शून्य जोखिम (No Deposit)" },
+                Casual: { pay: "अनिश्चित (नुकसान भी संभव है)", risk: "अत्यंत उच्च (लत लगने का खतरा)" },
+                Freelance: { pay: "₹200 - ₹1200 / प्रतिदिन", risk: "शून्य जोखिम (कौशल पर आधारित)" }
+            }
+        }
+    };
+
+    const faqData = {
+        en: [
+            {
+                q: "1. Can playing online games really make you a millionaire?",
+                a: "Absolutely not. Advertisements claiming easy wealth from casual gaming are fabricated. Most participants lose money in pay-to-play structures. It should strictly be treated as non-monetary leisure."
+            },
+            {
+                q: "2. How does the TDS tax rule apply to gaming withdrawals?",
+                a: "Under Section 194BA, a flat 30% Tax Deducted at Source (TDS) is charged immediately on your 'Net Winnings' when withdrawing. This is legally auto-debited by certified applications."
+            },
+            {
+                q: "3. How safe are apps available on Google Play Store?",
+                a: "Google maintains stringent safety checks and bans direct betting/deposit engines in India unless properly certified. However, users must still avoid sharing bank details in untested apps."
+            },
+            {
+                q: "4. Which Indian states restrict cash-payout tournaments?",
+                a: "States including Assam, Odisha, Telangana, Sikkim, Nagaland, and Andhra Pradesh enforce state laws restricting paid real-money tournament structures."
+            }
+        ],
+        hi: [
+            {
+                q: "१. क्या गेम खेलकर सच में करोड़पति बना जा सकता है?",
+                a: "बिल्कुल नहीं। चमकदार विज्ञापनों में दिखाया गया यह दावा पूरी तरह से काल्पनिक है। साधारणतः बोर्ड गेम या फैंटेसी खेलकर लोग अपना जमा पैसा गँवा बैठते हैं। हमेशा इसे केवल मनोरंजन के रूप में लें।"
+            },
+            {
+                q: "२. TDS टैक्स नियम क्या है और यह कब कटता है?",
+                a: "आयकर नियम Section 194BA के तहत आपके द्वारा गेम खेलकर जीते गए 'शुद्ध लाभ' पर सीधे विथड्रॉल के वक्त 30% TDS काटा जाता है। यह टैक्स ऐप स्वयं काटकर सरकार के पास जमा करता है।"
+            },
+            {
+                q: "३. प्ले स्टोर पर मौजूद ऐप्स कितने सुरक्षित होते हैं?",
+                a: "गूगल प्ले स्टोर की सट्टेबाज़ी नीतियां (Betting Policy) बहुत सख्त हैं। प्ले स्टोर पर केवल प्रमाणित कौशल वाले ऐप्स को ही जगह मिलती है। लेकिन कभी भी बिना रिसर्च किए किसी ऐप में बैंक एकाउंट लिंक न करें।"
+            },
+            {
+                q: "४. कौन से भारतीय राज्यों में पैसे वाले टूर्नामेंट खेलना प्रतिबंधित है?",
+                a: "असम, ओडिशा, तेलंगाना, सिक्किम, नागालैंड, और आंध्र प्रदेश जैसे राज्यों में सशुल्क रियल-मनी गेम्स पर पूर्ण रूप से कानूनी प्रतिबंध लागू है।"
+            }
+        ]
+    };
+
+    function renderAppText() {
+        const t = dictionary[currentLang];
+        
+        // Dynamic Header Updates
+        document.getElementById('header-sub').innerText = t.app_sub;
+        document.getElementById('header-badge').innerText = t.badge;
+
+        // Home Tab Updates
+        document.getElementById('home-banner-tag').innerText = t.home_banner_tag;
+        document.getElementById('home-banner-text').innerHTML = t.home_banner_text;
+        document.getElementById('search-label').innerText = t.search_label;
+        document.getElementById('articleSearch').placeholder = t.search_placeholder;
+        
+        document.getElementById('working-section-title').innerHTML = `<i class="fa-solid fa-circle-question mr-1.5"></i>` + t.working_section_title;
+        document.getElementById('work-q1').innerText = t.work_q1;
+        document.getElementById('work-a1').innerText = t.work_a1;
+        document.getElementById('work-q2').innerText = t.work_q2;
+        document.getElementById('work-a2').innerText = t.work_a2;
+
+        document.getElementById('sec-all').innerText = t.category_all;
+        document.getElementById('sec-pros').innerText = t.category_pros;
+        document.getElementById('sec-free').innerText = t.category_free;
+
+        document.getElementById('resource-title').innerText = t.resource_title;
+        document.getElementById('resource-desc').innerText = t.resource_desc;
+        document.getElementById('resource-btn').innerHTML = `<i class="fa-solid fa-square-arrow-up-right mr-1.5"></i>` + t.resource_btn;
+
+        document.getElementById('privacy-title').innerText = t.privacy_title;
+        document.getElementById('privacy-desc').innerText = t.privacy_desc;
+        document.getElementById('disclaimer-title').innerText = t.disclaimer_title;
+        document.getElementById('disclaimer-desc').innerText = t.disclaimer_desc;
+
+        // Quiz Tab Updates
+        document.getElementById('quiz-header-title').innerText = t.quiz_header_title;
+        document.getElementById('quiz-timer').innerText = t.quiz_timer + quizSecondsLeft + "s";
+        document.getElementById('quiz-score-badge').innerText = t.quiz_score + quizScore;
+        document.getElementById('quiz-retry-btn').innerText = t.quiz_retry;
+
+        // Calc Tab Updates
+        document.getElementById('calc-title').innerText = t.calc_title;
+        document.getElementById('calc-desc').innerText = t.calc_desc;
+        document.getElementById('calc-genre-label').innerText = t.calc_genre_label;
+        document.getElementById('calc-est-pay-lbl').innerText = t.calc_est_pay;
+        document.getElementById('calc-est-risk-lbl').innerText = t.calc_est_risk;
+
+        // Game Tab Updates
+        document.getElementById('game-headline').innerText = t.game_headline;
+        document.getElementById('game-desc').innerText = t.game_desc;
+        document.getElementById('game-score-lbl').innerText = t.game_score_lbl;
+        document.getElementById('game-timer-lbl').innerText = t.game_timer_lbl;
+        document.getElementById('iq-score-title').innerText = t.iq_score_title;
+        document.getElementById('iq-score-desc').innerText = t.iq_score_desc;
+        document.getElementById('best-iq-score').innerText = t.best_score + gameHighScore;
+
+        if (!isGameRunning) {
+            document.getElementById('game-start-btn').innerText = t.game_start;
+            document.getElementById('game-equation').innerText = t.game_ready;
+            document.getElementById('game-instruction').innerText = t.game_instruction;
+        }
+        document.getElementById('game-true-btn').innerText = t.game_true;
+        document.getElementById('game-false-btn').innerText = t.game_false;
+
+        // Advisor / Chatbot Updates
+        document.getElementById('bot-panel-title').innerText = t.bot_panel_title;
+        document.getElementById('bot-active-status').innerText = t.bot_active;
+        document.getElementById('bot-chat-header').innerText = t.bot_header;
+        document.getElementById('bot-chat-sub').innerText = t.bot_sub;
+        document.getElementById('chatInput').placeholder = t.bot_placeholder;
+
+        // FAQs Updates
+        document.getElementById('faq-headline').innerText = t.faq_headline;
+
+        // Bottom Navigation Updates
+        document.getElementById('nav-lbl-home').innerText = t.nav_home;
+        document.getElementById('nav-lbl-quiz').innerText = t.nav_quiz;
+        document.getElementById('nav-lbl-game').innerText = t.nav_game;
+        document.getElementById('nav-lbl-bot').innerText = t.nav_bot;
+        document.getElementById('nav-lbl-laws').innerText = t.nav_laws;
+
+        // Trigger dynamic sub-elements
+        renderArticlesList();
+        renderFaqList();
+        renderCalculatorOptions();
+    }
+
+    function renderArticlesList() {
+        const container = document.getElementById('articlesContainer');
+        const list = articlesData[currentLang];
+        const t = dictionary[currentLang];
+        container.innerHTML = '';
+
+        list.forEach(art => {
+            const card = document.createElement('div');
+            card.id = art.id;
+            card.className = "article-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 space-y-3 transition-all";
+            card.setAttribute('data-type', art.type);
+            card.setAttribute('data-keywords', art.keywords);
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold px-2.5 py-0.5 rounded-md">
+                        ${art.type === 'pros-cons' ? t.category_pros : t.category_free}
+                    </span>
+                    <span class="text-[10px] text-slate-400"><i class="fa-regular fa-clock mr-1"></i>3 Min Read</span>
+                </div>
+                <h3 class="text-sm font-black text-slate-800 dark:text-slate-100">${art.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${art.desc}</p>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div class="bg-emerald-500/5 dark:bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/10">
+                        <h4 class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">
+                            <i class="fa-solid fa-plus mr-1"></i>${currentLang === 'hi' ? 'फायदे' : 'Pros'}
+                        </h4>
+                        <p class="text-[9px] text-slate-600 dark:text-slate-300">${art.pros}</p>
+                    </div>
+                    <div class="bg-rose-500/5 dark:bg-rose-500/10 p-2.5 rounded-xl border border-rose-500/10">
+                        <h4 class="text-[10px] font-bold text-rose-600 dark:text-rose-400 mb-1">
+                            <i class="fa-solid fa-minus mr-1"></i>${currentLang === 'hi' ? 'नुकसान' : 'Cons'}
+                        </h4>
+                        <p class="text-[9px] text-slate-600 dark:text-slate-300">${art.cons}</p>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center pt-2.5 border-t border-slate-100 dark:border-slate-800/60 text-[11px]">
+                    <button onclick="toggleHelpful(this)" class="text-slate-500 dark:text-slate-400 hover:text-amber-500">
+                        <i class="fa-regular fa-thumbs-up mr-1"></i> <span>${t.help_btn}</span>
+                    </button>
+                    <span class="text-[10px] text-amber-500 font-bold">${art.safety}</span>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+        filterArticles();
+    }
+
+    function renderFaqList() {
+        const container = document.getElementById('faqsContainer');
+        const list = faqData[currentLang];
+        container.innerHTML = '';
+
+        list.forEach((item, index) => {
+            const faqId = index + 1;
+            const block = document.createElement('div');
+            block.className = "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-850 rounded-xl overflow-hidden";
+            block.innerHTML = `
+                <button onclick="toggleFaq(${faqId})" class="w-full text-left p-3 flex justify-between items-center text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none">
+                    <span>${item.q}</span>
+                    <i id="faq-icon-${faqId}" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                </button>
+                <div id="faq-ans-${faqId}" class="hidden p-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    ${item.a}
+                </div>
+            `;
+            container.appendChild(block);
+        });
+    }
+
+    function renderCalculatorOptions() {
+        const select = document.getElementById('calcGenre');
+        const list = calcData[currentLang].genres;
+        select.innerHTML = '';
+        list.forEach(opt => {
+            const el = document.createElement('option');
+            el.value = opt.val;
+            el.innerText = opt.text;
+            select.appendChild(el);
+        });
+        runCalculation();
+    }
+
+    function toggleLanguage() {
+        playSound('toggle');
+        currentLang = (currentLang === 'hi') ? 'en' : 'hi';
+        document.getElementById('lang-btn-text').innerText = (currentLang === 'hi') ? 'EN' : 'हि';
+        
+        // Re-render UI Elements
+        renderAppText();
+        resetQuiz();
+        resetChatIntro();
+        showToast(currentLang === 'hi' ? "भाषा बदली गई: हिंदी" : "Language switched to English", "success");
+    }
+
+    function showToast(message, type = 'success') {
+        let toast = document.getElementById('toast');
+        let icon = document.getElementById('toastIcon');
+        let msgSpan = document.getElementById('toastMsg');
+        const t = dictionary[currentLang];
+        
+        msgSpan.innerText = message;
+        if (type === 'success') {
+            icon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
+            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
+        } else {
+            icon.className = "fa-solid fa-triangle-exclamation text-rose-500 text-base";
+            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-rose-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
+        }
+
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            toast.classList.add('pointer-events-none');
+        }, 2200);
+    }
+
+    function toggleFaq(id) {
+        playSound('click');
+        let ans = document.getElementById(`faq-ans-${id}`);
+        let icon = document.getElementById(`faq-icon-${id}`);
+        
+        if (ans.classList.contains('hidden')) {
+            ans.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+        } else {
+            ans.classList.add('hidden');
+            icon.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    function toggleTheme() {
+        playSound('toggle');
+        const html = document.documentElement;
+        const icon = document.getElementById('theme-icon');
+        
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            icon.className = "fa-solid fa-sun text-xs text-amber-500 animate-spin";
+            showToast(currentLang === 'hi' ? "लाइट थीम सक्रिय" : "Light mode active", "success");
+        } else {
+            html.classList.add('dark');
+            icon.className = "fa-solid fa-moon text-xs text-slate-300";
+            showToast(currentLang === 'hi' ? "डार्क थीम सक्रिय" : "Dark mode active", "success");
+        }
+    }
+
+    function switchCategory(cat) {
+        playSound('click');
+        activeCategory = cat;
+        
+        document.querySelectorAll('.sec-btn').forEach(btn => {
+            btn.className = "sec-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400";
+        });
+        
+        let targetId = 'sec-all';
+        if (cat === 'pros-cons') targetId = 'sec-pros';
+        if (cat === 'freelance') targetId = 'sec-free';
+        
+        document.getElementById(targetId).className = "sec-btn flex-1 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow";
+        
+        filterArticles();
+    }
+
+    function filterArticles() {
+        let searchQuery = document.getElementById('articleSearch').value.toLowerCase().trim();
+        let cards = document.querySelectorAll('.article-card');
+
+        cards.forEach(card => {
+            let type = card.getAttribute('data-type');
+            let kw = card.getAttribute('data-keywords').toLowerCase();
+            let matchesCategory = (activeCategory === 'all' || type === activeCategory);
+            let matchesSearch = kw.includes(searchQuery);
+
+            if (matchesCategory && matchesSearch) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function changeScreen(screenId) {
+        playSound('click');
+        
+        // Hide all screens
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+        document.getElementById('tab-' + screenId).classList.remove('hidden');
+
+        // Reset and clear active intervals when leaving tabs
+        if (screenId !== 'quiz') {
+            clearInterval(quizTimer);
+        } else {
+            resetQuiz();
+        }
+
+        if (screenId !== 'game') {
+            endGame();
+        }
+
+        // Active state styles for footer buttons
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.classList.remove('text-amber-500');
+            btn.classList.add('text-slate-400', 'dark:text-slate-500');
+        });
+        
+        let navBtn = document.getElementById('nav-' + screenId);
+        if (navBtn) {
+            navBtn.classList.remove('text-slate-400', 'dark:text-slate-500');
+            navBtn.classList.add('text-amber-500');
+        }
+    }
+
+    function toggleHelpful(btn) {
+        playSound('success');
+        const t = dictionary[currentLang];
+        const span = btn.querySelector('span');
+        
+        if (btn.classList.contains('text-amber-500')) {
+            btn.className = "text-slate-500 dark:text-slate-400 hover:text-amber-500";
+            span.innerText = t.help_btn;
+            showToast(currentLang === 'hi' ? "फीडबैक वापस लिया गया" : "Feedback removed", "error");
+        } else {
+            btn.className = "text-amber-500 font-extrabold";
+            span.innerText = t.help_btn_voted;
+            showToast(currentLang === 'hi' ? "मदद करने के लिए धन्यवाद!" : "Thanks for the feedback!", "success");
+        }
+    }
+
+    function copyResourceLink() {
+        const tempInput = document.createElement("input");
+        tempInput.value = "https://onlinepaisekaisekamaye.com/";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        
+        playSound('success');
+        showToast(dictionary[currentLang].toast_copied, "success");
+    }
+
+    function startQuizTimer() {
+        clearInterval(quizTimer);
+        quizSecondsLeft = 15;
+        const t = dictionary[currentLang];
+        document.getElementById('quiz-timer').innerText = t.quiz_timer + quizSecondsLeft + "s";
+        document.getElementById('quiz-timer-box').classList.remove('bg-rose-600', 'text-white');
+
+        quizTimer = setInterval(() => {
+            quizSecondsLeft--;
+            document.getElementById('quiz-timer').innerText = t.quiz_timer + quizSecondsLeft + "s";
+            
+            if (quizSecondsLeft <= 5) {
+                document.getElementById('quiz-timer-box').classList.add('animate-pulse');
+            }
+
+            if (quizSecondsLeft <= 0) {
+                clearInterval(quizTimer);
+                playSound('wrong');
+                showToast(currentLang === 'hi' ? "समय समाप्त! अगला सवाल..." : "Time's up! Loading next question...", "error");
+                
+                setTimeout(() => {
+                    currentQuizIndex++;
+                    renderQuizQuestion();
+                }, 1000);
+            }
+        }, 1000);
+    }
+
+    function renderQuizQuestion() {
+        const pool = quizData[currentLang];
+        const t = dictionary[currentLang];
+
+        if (currentQuizIndex >= pool.length) {
+            clearInterval(quizTimer);
+            document.getElementById('quiz-progress-text').innerText = (currentLang === 'hi') ? "क्विज़ समाप्त" : "Quiz Finished";
+            document.getElementById('quiz-options').style.display = "none";
+            document.getElementById('quiz-question').style.display = "none";
+            document.getElementById('quiz-timer-box').style.display = "none";
+            
+            let resultBox = document.getElementById('quiz-result-box');
+            let desc = document.getElementById('quiz-result-desc');
+            resultBox.classList.remove('hidden');
+            
+            desc.innerHTML = (currentLang === 'hi') 
+                ? `आपने <b>${pool.length} में से ${quizScore}</b> प्रश्नों के सही उत्तर दिए। <br><br><b>सुरक्षा नियम:</b> कभी भी किसी अर्निंग दावे पर आंख मूंद कर भरोसा न करें। हमेशा सतर्क रहें!`
+                : `You answered <b>${quizScore} out of ${pool.length}</b> questions correctly. <br><br><b>Safety Rule:</b> Never trust quick financial reward claims blindly. Stay alert!`;
+            return;
+        }
+
+        document.getElementById('quiz-timer-box').style.display = "flex";
+        let activeQ = pool[currentQuizIndex];
+        document.getElementById('quiz-progress-text').innerText = t.quiz_progress + (currentQuizIndex + 1) + t.quiz_progress_of + pool.length;
+        document.getElementById('quiz-question').innerText = activeQ.q;
+        
+        let progressPercent = ((currentQuizIndex + 1) / pool.length) * 100;
+        document.getElementById('quiz-bar').style.width = `${progressPercent}%`;
+
+        let optionsContainer = document.getElementById('quiz-options');
+        optionsContainer.innerHTML = '';
+        activeQ.o.forEach((opt, index) => {
+            let btn = document.createElement('button');
+            btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs text-slate-700 dark:text-slate-300 block hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-medium";
+            btn.innerText = opt;
+            btn.onclick = () => submitQuizAnswer(index);
+            optionsContainer.appendChild(btn);
+        });
+
+        startQuizTimer();
+    }
+
+    function submitQuizAnswer(selectedIndex) {
+        clearInterval(quizTimer);
+        const pool = quizData[currentLang];
+        let activeQ = pool[currentQuizIndex];
+        const t = dictionary[currentLang];
+        
+        if (selectedIndex === activeQ.ans) {
+            playSound('success');
+            quizScore++;
+            document.getElementById('quiz-score-badge').innerText = t.quiz_score + quizScore;
+            showToast(currentLang === 'hi' ? "सटीक जवाब!" : "Correct Answer!", "success");
+        } else {
+            playSound('wrong');
+            showToast((currentLang === 'hi' ? "गलत जवाब! " : "Incorrect! ") + activeQ.exp, "error");
+        }
+
+        setTimeout(() => {
+            currentQuizIndex++;
+            renderQuizQuestion();
+        }, 1800);
+    }
+
+    function resetQuiz() {
+        currentQuizIndex = 0;
+        quizScore = 0;
+        document.getElementById('quiz-score-badge').innerText = dictionary[currentLang].quiz_score + "0";
+        document.getElementById('quiz-options').style.display = "block";
+        document.getElementById('quiz-question').style.display = "block";
+        document.getElementById('quiz-result-box').classList.add('hidden');
+        renderQuizQuestion();
+    }
+
+    function runCalculation() {
+        let genre = document.getElementById('calcGenre').value;
+        if (!genre) return;
+        let estPay = document.getElementById('estPay');
+        let estRisk = document.getElementById('estRisk');
+        const res = calcData[currentLang].results[genre];
+
+        estPay.innerText = res.pay;
+        estRisk.innerText = res.risk;
+
+        if (genre === 'Task') {
+            estPay.className = "font-extrabold text-emerald-500 text-xs sm:text-sm";
+            estRisk.className = "font-extrabold text-emerald-500 text-xs sm:text-sm";
+        } else if (genre === 'Casual') {
+            estPay.className = "font-extrabold text-amber-500 text-xs sm:text-sm";
+            estRisk.className = "font-extrabold text-rose-500 text-xs sm:text-sm";
+        } else {
+            estPay.className = "font-extrabold text-emerald-500 text-xs sm:text-sm";
+            estRisk.className = "font-extrabold text-emerald-500 text-xs sm:text-sm";
+        }
+    }
+
+    function startGame() {
+        playSound('click');
+        isGameRunning = true;
+        gameScore = 0;
+        gameSecondsLeft = 30;
+        document.getElementById('game-score').innerText = gameScore;
+        document.getElementById('game-timer').innerText = `${gameSecondsLeft}s`;
+
+        document.getElementById('game-start-btn').classList.add('hidden');
+        document.getElementById('game-true-btn').classList.remove('hidden');
+        document.getElementById('game-false-btn').classList.remove('hidden');
+        
+        document.getElementById('game-instruction').innerText = (currentLang === 'hi') ? "क्या यह समीकरण सही है?" : "Is this equation correct?";
+
+        generateEquation();
+
+        // Start Countdown
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = setInterval(() => {
+            gameSecondsLeft--;
+            document.getElementById('game-timer').innerText = `${gameSecondsLeft}s`;
+
+            if (gameSecondsLeft <= 0) {
+                endGame();
+                showToast((currentLang === 'hi' ? "समय समाप्त! स्कोर: " : "Time Over! Score: ") + gameScore, "success");
+            }
+        }, 1000);
+    }
+
+    function generateEquation() {
+        const operators = ['+', '-', '*'];
+        const op = operators[Math.floor(Math.random() * operators.length)];
+        
+        let num1 = Math.floor(Math.random() * 12) + 1;
+        let num2 = Math.floor(Math.random() * 12) + 1;
+        let isCorrect = Math.random() >= 0.5;
+        let result = 0;
+
+        if (op === '+') {
+            result = num1 + num2;
+            if (!isCorrect) result += (Math.random() > 0.5 ? 2 : -2);
+        } else if (op === '-') {
+            // Keep it positive
+            if (num1 < num2) { let temp = num1; num1 = num2; num2 = temp; }
+            result = num1 - num2;
+            if (!isCorrect) result += (Math.random() > 0.5 ? 1 : -1);
+        } else {
+            num1 = Math.floor(Math.random() * 8) + 1;
+            num2 = Math.floor(Math.random() * 8) + 1;
+            result = num1 * num2;
+            if (!isCorrect) result += (Math.random() > 0.5 ? 4 : -3);
+        }
+
+        // Avoid accidental correct outputs on false branches
+        let realAns = 0;
+        if (op === '+') realAns = num1 + num2;
+        if (op === '-') realAns = num1 - num2;
+        if (op === '*') realAns = num1 * num2;
+        
+        currentAnswer = (result === realAns);
+        document.getElementById('game-equation').innerText = `${num1} ${op} ${num2} = ${result}`;
+    }
+
+    function submitGameAnswer(userAns) {
+        if (!isGameRunning) return;
+
+        if (userAns === currentAnswer) {
+            playSound('success');
+            gameScore += 10;
+            document.getElementById('game-score').innerText = gameScore;
+        } else {
+            playSound('wrong');
+            gameScore = Math.max(0, gameScore - 5);
+            document.getElementById('game-score').innerText = gameScore;
+        }
+
+        generateEquation();
+    }
+
+    function endGame() {
+        isGameRunning = false;
+        clearInterval(gameTimerInterval);
+        document.getElementById('game-start-btn').classList.remove('hidden');
+        document.getElementById('game-true-btn').classList.add('hidden');
+        document.getElementById('game-false-btn').classList.add('hidden');
+
+        document.getElementById('game-equation').innerText = "SCORE: " + gameScore;
+        document.getElementById('game-instruction').innerText = (currentLang === 'hi') ? "पुनः प्रयास करें!" : "Try Again!";
+
+        if (gameScore > gameHighScore) {
+            gameHighScore = gameScore;
+            document.getElementById('best-iq-score').innerText = dictionary[currentLang].best_score + gameHighScore;
+        }
+    }
+
+    function resetChatIntro() {
+        const chatLog = document.getElementById('chatLog');
+        chatLog.innerHTML = `
+            <div class="self-start max-w-[85%] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 p-3 rounded-2xl text-slate-700 dark:text-slate-300 leading-relaxed">
+                ${dictionary[currentLang].bot_intro}
+            </div>
+        `;
+    }
+
+    async function dispatchChat() {
+        let inputEl = document.getElementById('chatInput');
+        let text = inputEl.value.trim();
+        if (!text) return;
+
+        playSound('click');
+        appendChatLog(text, 'user');
+        inputEl.value = '';
+
+        let loaderId = 'loader-' + Date.now();
+        const loadTxt = (currentLang === 'hi') ? "वर्चुअल डेटाबेस खंगाल रहा हूँ..." : "Searching database...";
+        appendChatLog(loadTxt, 'loader', loaderId);
+
+        try {
+            // Configured instructions in selected language to respect Play Store standards
+            const rules = `You are 'Virtual Advisor', a premium virtual agent on Indian Online Income laws. You operate currently in language: [${currentLang === 'hi' ? 'Hindi / Hinglish' : 'English'}]. Strictly warn the user against any sort of deposits, upfront fees, or registrations in earning apps. Advocate only for certified, free skill platforms. Respond in a friendly tone in maximum 3 lines. Give transparent truths.`;
+            
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=`;
+            
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: text }] }],
+                    systemInstruction: { parts: [{ text: rules }] }
+                })
+            });
+
+            const rawData = await res.json();
+            const output = rawData.candidates?.[0]?.content?.parts?.[0]?.text || 
+                ((currentLang === 'hi') ? "कनेक्शन में समस्या है। कृपया फिर से प्रयास करें।" : "Connection error. Please try again.");
+
+            document.getElementById(loaderId).remove();
+            appendChatLog(output, 'agent');
+            playSound('success');
+
+        } catch (err) {
+            document.getElementById(loaderId).remove();
+            const errTxt = (currentLang === 'hi') 
+                ? "अभी हमारा वर्चुअल सलाहकार व्यस्त है। रिस्की ऐप्स से हमेशा दूर रहें और सुरक्षित खेलें!"
+                : "Advisor database is temporarily offline. Always stay safe from high-risk apps and never pay money upfront!";
+            appendChatLog(errTxt, 'agent');
+        }
+    }
+
+    function appendChatLog(message, sender, id = null) {
+        let chatLog = document.getElementById('chatLog');
+        let div = document.createElement('div');
+        if (id) div.id = id;
+
+        if (sender === 'user') {
+            div.className = "self-end max-w-[85%] bg-amber-500 text-slate-950 p-3 rounded-2xl font-bold leading-normal";
+        } else if (sender === 'loader') {
+            div.className = "self-start max-w-[85%] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-400 p-3 rounded-2xl animate-pulse";
+        } else {
+            div.className = "self-start max-w-[85%] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 text-slate-700 dark:text-slate-300 p-3 rounded-2xl leading-relaxed";
+        }
+
+        div.innerText = message;
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    window.onload = function() {
+        renderAppText();
+        resetChatIntro();
+    }
+</script>
+
+</body>
+</html>
