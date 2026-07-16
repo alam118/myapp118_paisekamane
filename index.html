@@ -60,6 +60,31 @@
         .dark ::-webkit-scrollbar-thumb {
             background: #1e293b;
         }
+
+        /* 3D Flip Card Styles for Memory Match Game */
+        .perspective {
+            perspective: 1000px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.4s ease-out;
+            transform-style: preserve-3d;
+        }
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
     </style>
 </head>
 <body class="flex justify-center items-center min-h-screen bg-slate-900 dark:bg-slate-950 overflow-x-hidden p-0 sm:p-4">
@@ -110,11 +135,12 @@
         }
     </script>
 
+    <!-- -->
     <!-- APP HEADER -->
     <header class="bg-white dark:bg-[#0b111e] border-b border-slate-200 dark:border-slate-900 px-4 py-3 flex items-center justify-between sticky top-0 z-30 transition-all duration-300">
         <div class="flex items-center space-x-2">
             <div class="w-9 h-9 bg-gradient-to-tr from-amber-500 to-amber-600 rounded-xl flex items-center justify-center shadow">
-                <i class="fa-solid fa-graduation-cap text-slate-950 text-lg"></i>
+                <i class="fa-solid fa-shield-halved text-slate-950 text-lg"></i>
             </div>
             <div>
                 <h3 class="text-xs font-black text-amber-500 tracking-wider">EARN_GUIDE PRO</h3>
@@ -144,6 +170,7 @@
     <!-- MAIN SCROLLABLE CONTENT AREA -->
     <main class="flex-1 overflow-y-auto p-4 pb-24 space-y-5">
 
+        <!-- -->
         <!-- TAB 1: ARTICLES & GUIDE (HOME) -->
         <div id="tab-home" class="tab-content space-y-5">
             
@@ -200,7 +227,7 @@
                 <button onclick="switchCategory('freelance')" id="sec-free" class="sec-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">फ्रीलांसिंग & स्किल्स</button>
             </div>
 
-            <!-- ARTICLES CONTAINER (DYNAMICALLY RENDERED FOR TRANS) -->
+            <!-- ARTICLES CONTAINER -->
             <div class="space-y-4" id="articlesContainer">
                 <!-- Injected via JavaScript -->
             </div>
@@ -246,6 +273,7 @@
 
         </div>
 
+        <!-- -->
         <!-- TAB 2: INTERACTIVE SAFETY IQ QUIZ & STATISTICAL CALCULATOR -->
         <div id="tab-quiz" class="tab-content space-y-5 hidden">
             
@@ -261,12 +289,12 @@
                 </div>
 
                 <div class="flex justify-between items-center text-[10px] text-slate-400">
-                    <span id="quiz-progress-text">प्रश्न 1 of 4</span>
+                    <span id="quiz-progress-text">प्रश्न 1 of 10</span>
                     <span id="quiz-score-badge" class="bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 rounded-full font-extrabold">स्कोर: 0</span>
                 </div>
 
                 <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                    <div id="quiz-bar" class="bg-amber-500 h-full w-[25%] transition-all duration-300"></div>
+                    <div id="quiz-bar" class="bg-amber-500 h-full w-[10%] transition-all duration-300"></div>
                 </div>
 
                 <!-- Active Question Container -->
@@ -326,7 +354,8 @@
 
         </div>
 
-        <!-- TAB 3: BENIGN MINI-GAME FOR ENGAGEMENT (SPEED MATH RUSH) -->
+        <!-- -->
+        <!-- TAB 3: BENIGN MINI-GAME 1 (SPEED MATH RUSH) -->
         <div id="tab-game" class="tab-content space-y-4 hidden">
             <div class="space-y-1">
                 <h3 id="game-headline" class="text-sm font-bold text-slate-800 dark:text-slate-100">मस्तिष्क गेम: स्पीड मैथ रश (Speed Math Rush) 🧠</h3>
@@ -388,58 +417,60 @@
 
         </div>
 
-        <!-- TAB 4: ADVOCACY CHATBOT (VIRTUAL ADVISOR) -->
-        <div id="tab-chatbot" class="tab-content space-y-4 hidden flex flex-col h-[580px]">
-            <div class="flex items-center justify-between">
-                <h3 id="bot-panel-title" class="text-sm font-bold text-slate-800 dark:text-slate-300">वर्चुअल सलाहकार (Virtual Advisor)</h3>
-                <span id="bot-active-status" class="text-[10px] text-emerald-500 font-bold">24/7 Active Security</span>
+        <!-- -->
+        <!-- TAB 4: BENIGN MINI-GAME 2 (MEMORY MATCH GAME) -->
+        <div id="tab-memory" class="tab-content space-y-4 hidden">
+            <div class="space-y-1">
+                <h3 id="memory-headline" class="text-sm font-bold text-slate-800 dark:text-slate-100">मस्तिष्क मैच: वित्तीय सुरक्षा 🧩</h3>
+                <p id="memory-desc" class="text-xs text-slate-500 dark:text-slate-400">
+                    सुरक्षा और बचत के प्रतीक वाले कार्ड्स का मिलान करें। न्यूनतम चालों में सभी जोड़ों को ढूंढें!
+                </p>
             </div>
 
-            <!-- Chat screen box -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex-1 flex flex-col justify-between overflow-hidden">
-                <!-- Chat header -->
-                <div class="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-850 p-3 flex items-center space-x-3">
-                    <div class="relative">
-                        <div class="w-8 h-8 bg-amber-500 rounded-xl flex items-center justify-center text-slate-950 font-bold">
-                            <i class="fa-solid fa-user-shield text-sm"></i>
-                        </div>
-                        <span class="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 border border-slate-100 dark:border-slate-950 rounded-full animate-pulse"></span>
+            <!-- Memory Game Station Container -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-4">
+                <div class="flex justify-between items-center text-[10px] sm:text-xs text-slate-400 dark:text-slate-300 font-bold border-b border-slate-100 dark:border-slate-800/80 pb-2.5">
+                    <div>
+                        <span id="memory-moves-lbl" class="uppercase">चालें (Moves): </span>
+                        <span id="memory-moves" class="text-amber-500">0</span>
                     </div>
                     <div>
-                        <h4 id="bot-chat-header" class="text-xs font-bold text-slate-800 dark:text-slate-100">वर्चुअल सलाहकार</h4>
-                        <p id="bot-chat-sub" class="text-[9px] text-slate-500 dark:text-slate-400">प्ले स्टोर गाइडेंस और उपभोक्ता अधिकार एक्सपर्ट</p>
+                        <span id="memory-matches-lbl" class="uppercase">जोड़े (Matched): </span>
+                        <span id="memory-matches" class="text-emerald-500">0/8</span>
+                    </div>
+                    <div>
+                        <span id="memory-best-lbl" class="uppercase">बेस्ट (Best): </span>
+                        <span id="memory-best" class="text-slate-700 dark:text-slate-200">--</span>
                     </div>
                 </div>
 
-                <!-- Chat Messages Screen -->
-                <div id="chatLog" class="flex-1 overflow-y-auto p-3.5 space-y-3 flex flex-col text-xs">
-                    <!-- Loaded dynamically in correct language -->
+                <!-- Responsive Grid for 16 cards -->
+                <div id="memory-grid" class="grid grid-cols-4 gap-2.5 max-w-[320px] mx-auto py-2">
+                    <!-- Cards are rendered dynamically using JS -->
                 </div>
 
-                <!-- Chat Tray -->
-                <div class="bg-slate-50 dark:bg-[#070b12] border-t border-slate-200 dark:border-slate-850 p-2 flex items-center space-x-2">
-                    <input type="text" id="chatInput" placeholder="ऐप का नाम या सवाल यहाँ पूछें..." 
-                        class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-500" 
-                        onkeydown="if(event.key === 'Enter') dispatchChat()">
-                    <button onclick="dispatchChat()" class="w-9 h-9 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl flex items-center justify-center text-sm transition font-bold">
-                        <i class="fa-solid fa-paper-plane"></i>
+                <div class="text-center pt-2">
+                    <button id="memory-reset-btn" onclick="initMemoryGame()" class="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs rounded-xl shadow-md transition active:scale-95">
+                        रिसेट गेम
                     </button>
                 </div>
             </div>
         </div>
 
+        <!-- -->
         <!-- TAB 5: FAQs & RULES -->
         <div id="tab-laws" class="tab-content space-y-4 hidden">
             <h3 id="faq-headline" class="text-sm font-bold text-slate-800 dark:text-slate-300">अक्सर पूछे जाने वाले सवाल (FAQs) & नीतियां ⚖️</h3>
 
-            <!-- FAQ Collapsible Section (Rendered dynamically) -->
+            <!-- FAQ Collapsible Section -->
             <div class="space-y-2.5" id="faqsContainer">
-                <!-- FAQ list dynamic injection -->
+                <!-- FAQ list dynamic injection (20 items) -->
             </div>
         </div>
 
     </main>
 
+    <!-- -->
     <!-- BOTTOM TAB NAVIGATION -->
     <nav class="bg-white/95 dark:bg-[#0b111e]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-900 absolute bottom-0 left-0 right-0 h-16 flex justify-around items-center px-1 z-30 transition-all">
         
@@ -458,9 +489,9 @@
             <span id="nav-lbl-game" class="text-[8px] font-black tracking-tight">मस्तिष्क गेम</span>
         </button>
 
-        <button onclick="changeScreen('chatbot')" id="nav-chatbot" class="flex flex-col items-center justify-center space-y-1 w-12 text-slate-400 dark:text-slate-500">
-            <i class="fa-solid fa-user-shield text-base"></i>
-            <span id="nav-lbl-bot" class="text-[8px] font-black tracking-tight">सलाहकार</span>
+        <button onclick="changeScreen('memory')" id="nav-memory" class="flex flex-col items-center justify-center space-y-1 w-12 text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-puzzle-piece text-base"></i>
+            <span id="nav-lbl-memory" class="text-[8px] font-black tracking-tight">दिमाग मैच</span>
         </button>
 
         <button onclick="changeScreen('laws')" id="nav-laws" class="flex flex-col items-center justify-center space-y-1 w-12 text-slate-400 dark:text-slate-500">
@@ -485,6 +516,8 @@
     let quizScore = 0;
     let quizTimer = null;
     let quizSecondsLeft = 15;
+    const QUIZ_SESSION_LENGTH = 10; // Total 10 random questions per quiz session
+    let shuffledIndices = []; // Stores the randomized quiz index maps
 
     // Mini Math Game Variables
     let gameScore = 0;
@@ -493,6 +526,17 @@
     let gameSecondsLeft = 30;
     let currentAnswer = false;
     let isGameRunning = false;
+
+    // Memory Game Variables
+    let memoryCards = [];
+    let flippedCards = [];
+    let memoryMoves = 0;
+    let memoryMatches = 0;
+    let memoryBestScore = localStorage.getItem('memoryBestScore') || '--';
+    const emojis = ['🛡️', '💰', '🔒', '📈', '💡', '🏆', '📊', '🔑'];
+    
+    // Toast Dismissal state
+    let toastTimeout = null;
 
     // Bilingual Vocabulary Dictionary
     const dictionary = {
@@ -542,12 +586,6 @@
             iq_score_title: "Virtual IQ Points",
             iq_score_desc: "This score is purely for analytics training and cognitive entertainment.",
             best_score: "Best: ",
-            bot_panel_title: "Virtual Advisor",
-            bot_active: "24/7 Active Shield",
-            bot_header: "Virtual Advisor",
-            bot_sub: "Play Store Policies & Consumer Rights Expert",
-            bot_placeholder: "Ask about any app or safety query here...",
-            bot_intro: "Hello! I am your Virtual Advisor on Indian digital consumer rights and safe online income methods. Ask me whether any app is safe or a scam (e.g., 'Is Zupee safe?', 'Are color prediction apps real?').",
             faq_headline: "Frequently Asked Questions (FAQs) & Policies ⚖️",
             toast_success: "Success!",
             toast_error: "Caution!",
@@ -555,10 +593,19 @@
             nav_home: "Guide",
             nav_quiz: "Safety Quiz",
             nav_game: "Brain Game",
-            nav_bot: "Advisor",
+            nav_memory: "Mind Match",
             nav_laws: "FAQs & Rules",
             help_btn: "Was this helpful?",
-            help_btn_voted: "Yes, this was helpful!"
+            help_btn_voted: "Yes, this was helpful!",
+            
+            memory_headline: "Mind Match: Financial Security 🧩",
+            memory_desc: "Match the safety and saving-themed cards. Find all pairs in the minimum moves!",
+            memory_moves: "Moves: ",
+            memory_matches: "Matched: ",
+            memory_best: "Best: ",
+            memory_reset: "Reset Board",
+            memory_win: "Congratulations! You completed the puzzle in ",
+            memory_win_moves: " moves!"
         },
         hi: {
             app_sub: "100% सुरक्षित पॉलिसी गाइड",
@@ -590,7 +637,7 @@
             quiz_result_good: "बहुत बढ़िया प्रयास!",
             quiz_retry: "पुनः प्रयास करें",
             calc_title: "सांख्यिकीय कमाई अनुमानक (Income Calculator)",
-            calc_desc: "यह गणना स्वतंत्र सांख्यिकी के आधार पर गेमिंग और टास्क श्रेणियों में संभावित कमाई और समय का विश्लेषण प्रस्तुत करती है:",
+            calc_desc: "यह गणना स्वतंत्र सांख्यिकी के आधार पर गेमिंग औरतास्क श्रेणियों में संभावित कमाई और समय का विश्लेषण प्रस्तुत करती है:",
             calc_genre_label: "गेमिंग/टास्क वर्ग चुनें",
             calc_est_pay: "अनुमानित आय/दिन",
             calc_est_risk: "वित्तीय जोखिम",
@@ -606,12 +653,6 @@
             iq_score_title: "मस्तिष्क आईक्यू पॉइंट्स (Virtual IQ Points)",
             iq_score_desc: "यह स्कोर विशुद्ध मनोरंजन और आपके विश्लेषणात्मक सुधार के लिए है।",
             best_score: "बेस्ट: ",
-            bot_panel_title: "वर्चुअल सलाहकार",
-            bot_active: "24/7 सक्रिय सुरक्षा",
-            bot_header: "वर्चुअल सलाहकार",
-            bot_sub: "प्ले स्टोर गाइडेंस और उपभोक्ता अधिकार एक्सपर्ट",
-            bot_placeholder: "ऐप का नाम या सवाल यहाँ पूछें...",
-            bot_intro: "नमस्ते! मैं आपका **वर्चुअल सलाहकार** हूँ। किसी भी अर्निंग गेम या ऑनलाइन दावों की प्रामाणिकता और सुरक्षा जांचना चाहते हैं? उसका नाम यहाँ लिखकर पूछें (उदा: \"Zupee लूडो सुरक्षित है?\", \"क्या कलर प्रेडिक्शन फ्रॉड है?\").",
             faq_headline: "अक्सर पूछे जाने वाले सवाल (FAQs) & नीतियां ⚖️",
             toast_success: "सफलतापूर्वक!",
             toast_error: "चेतावनी!",
@@ -619,10 +660,19 @@
             nav_home: "गाइड",
             nav_quiz: "परीक्षण",
             nav_game: "मस्तिष्क गेम",
-            nav_bot: "सलाहकार",
+            nav_memory: "दिमाग मैच",
             nav_laws: "FAQs & नियम",
             help_btn: "जानकारी उपयोगी लगी?",
-            help_btn_voted: "हाँ, यह उपयोगी थी!"
+            help_btn_voted: "हाँ, यह उपयोगी थी!",
+            
+            memory_headline: "मस्तिष्क मैच: वित्तीय सुरक्षा 🧩",
+            memory_desc: "सुरक्षा और बचत के प्रतीक वाले कार्ड्स का मिलान करें। न्यूनतम चालों में सभी जोड़ों को ढूंढें!",
+            memory_moves: "चालें: ",
+            memory_matches: "जोड़े: ",
+            memory_best: "बेस्ट: ",
+            memory_reset: "रिसेट गेम",
+            memory_win: "बधाई हो! आपने इस पहेली को ",
+            memory_win_moves: " चालों में पूरा किया!"
         }
     };
 
@@ -715,56 +765,68 @@
 
     const quizData = {
         en: [
-            {
-                q: "If an app sends an APK file via WhatsApp claiming a free ₹500 instant sign-up bonus, what is the safest action?",
-                o: ["Install it immediately to claim the ₹500 free credit.", "Delete the file, as unauthorized external APKs often contain malware."],
-                ans: 1,
-                exp: "Downloading APKs from outside the official Google Play Store is highly dangerous."
-            },
-            {
-                q: "As per Indian tax laws (Section 194BA), what tax percentage is levied on 'Net Winnings' at the time of withdrawal?",
-                o: ["Only 5% nominal service tax.", "Flat 30% TDS deducted automatically during withdrawals."],
-                ans: 1,
-                exp: "The government imposes a flat 30% TDS on net profit margins won from online games."
-            },
-            {
-                q: "What is the statistical reality of 'Aviator' or 'Color Prediction' applications?",
-                o: ["They are premium, legal skill games.", "They are rigged algorithmic scams designed to trigger fast financial losses."],
-                ans: 1,
-                exp: "These games lure you with small initial wins, then drain your money using controlled algorithms."
-            },
-            {
-                q: "What is the consensus of safety experts regarding depositing your own cash in earning apps?",
-                o: ["Deposit high sums early to boost winnings.", "Never deposit your own money; rely only on free entry and educational versions."],
-                ans: 1,
-                exp: "Avoiding real money deposit is the only guaranteed way to stay safe from financial loss."
-            }
+            { q: "If an app sends an APK file via WhatsApp claiming a free ₹500 instant sign-up bonus, what is the safest action?", o: ["Install it immediately to claim the ₹500 free credit.", "Delete the file, as unauthorized external APKs often contain malware."], ans: 1, exp: "Downloading APKs from outside official stores is highly dangerous." },
+            { q: "As per Indian tax laws (Section 194BA), what tax percentage is levied on 'Net Winnings' at the time of withdrawal?", o: ["Only 5% nominal service tax.", "Flat 30% TDS deducted automatically during withdrawals."], ans: 1, exp: "The government imposes a flat 30% TDS on net profits won from online games." },
+            { q: "What is the statistical reality of 'Aviator' or 'Color Prediction' applications?", o: ["They are premium, legal skill games.", "They are rigged algorithmic scams designed to trigger fast financial losses."], ans: 1, exp: "These games lure you with small initial wins, then drain your money using controlled algorithms." },
+            { q: "What is the consensus of safety experts regarding depositing your own cash in earning apps?", o: ["Deposit high sums early to boost winnings.", "Never deposit your own money; rely only on free entry and educational versions."], ans: 1, exp: "Avoiding real money deposit is the only guaranteed way to stay safe from financial loss." },
+            { q: "If a platform demands a 'processing' or 'activation' fee before releasing your earnings, what is it?", o: ["A standard administrative bank process.", "A classic upfront payment scam; genuine earning platforms never ask for deposits to withdraw."], ans: 1, exp: "Demanding advance deposit fee is a classic sign of scam projects." },
+            { q: "Why do untrusted apps ask for aggressive permissions like Contacts and SMS?", o: ["To backup your chat directories safely.", "To collect, harvest, and potentially misuse your personal data for blackmailing."], ans: 1, exp: "Suspicious loan and gaming apps often extract contact lists for malicious purposes." },
+            { q: "What does the 'RNG Certification' mean for online board games like Ludo?", o: ["It guarantees you will win 50% of the time.", "It ensures numbers are completely randomized and not programmed to favour any user."], ans: 1, exp: "RNG (Random Number Generator) guarantees algorithmic fairness in gameplay." },
+            { q: "Which states in India restrict paid real-money cash gaming formats?", o: ["No state has any laws or restrictions.", "States like Assam, Odisha, Telangana, and Andhra Pradesh restrict pay-to-play formats."], ans: 1, exp: "Several Indian states have local bans on real money pay-to-play structures." },
+            { q: "What is a 'WhatsApp Task Scam' where you get paid ₹50 per Youtube 'Like'?", o: ["A genuine, high-paying marketing job.", "A trap that begins with small payments but later demands high VIP fees to cash out."], ans: 1, exp: "Like/Subscribe tasks are entry traps for multi-level financial scams." },
+            { q: "What is the primary indicator of a fake work-from-home Typing or Captcha Job?", o: ["They pay you via standard UPI/Bank channels.", "They ask you to pay a 'Security Deposit' or registration fee before starting work."], ans: 1, exp: "Genuine employers never ask employees to pay cash upfront for working." },
+            { q: "How do 'Cloud Crypto Mining' apps with high guaranteed returns usually operate?", o: ["They mine real Bitcoin using premium mobile chips.", "They run fake screens to look like mining but are Ponzi schemes relying on new deposits."], ans: 1, exp: "Genuine crypto mining requires massive physical industrial hardware, not mobile apps." },
+            { q: "What does 'SSL/HTTPS' on an earning website's address bar signify?", o: ["It guarantees the website is 100% legal and safe to trust.", "It means the data transmission is encrypted, but the site could still be fraudulent."], ans: 1, exp: "HTTPS encrypts connection protocol but doesn't certify the honesty of the company." },
+            { q: "What does a QR code do when sent to you by a buyer claiming to send you cash?", o: ["It instantly credits money to your bank balance.", "It initiates a debit request which will withdraw money from your account upon PIN entry."], ans: 1, exp: "Scanning QR codes and entering your UPI PIN always deducts money from your account." },
+            { q: "Which of the following is the most stable and zero-risk path to earn online?", o: ["Playing automated crash and roll games.", "Learning skills like Translation, Copywriting, or Graphic Designing for Freelancing."], ans: 1, exp: "Skill-based freelancing has zero financial entry risk and builds a long-term career." },
+            { q: "Why do fake apps display fabricated payment screenshots on Telegram?", o: ["To show real transparency of transactions.", "To trigger FOMO (Fear Of Missing Out) and manipulate users into depositing money."], ans: 1, exp: "Fake payment proofs can be easily forged using basic web generator templates." },
+            { q: "What is the typical yield rate of microtask and survey applications?", o: ["Extremely high, making up a full-time living wage.", "Low to moderate, yielding basic pocket money in exchange for heavy time commitment."], ans: 1, exp: "Survey tasks pay micro amounts and are only useful for trivial savings." },
+            { q: "If an app offers free luxury items in exchange for inviting 50 friends, what is the catch?", o: ["They are running a highly generous limited-time giveaway.", "They are utilizing your network as free marketing and may block withdrawals with hidden rules."], ans: 1, exp: "Referral traps often escalate thresholds as you get closer to the payout goal." },
+            { q: "What should you do before linking your Paytm or bank account to any new application?", o: ["Link it immediately to start receiving immediate credits.", "Check the developer's reputation, read reviews, and verify their address/terms."], ans: 1, exp: "Thorough vetting protects you against account unauthorized sweeps and scams." },
+            { q: "What is 'Phishing' in online financial environments?", o: ["A safe way to verify bank credentials.", "A trick where scammers build fake screens resembling your bank to steal passwords."], ans: 1, exp: "Phishing copies official interfaces to steal passwords and security credentials." },
+            { q: "How can you verify if an online business has genuine legal recognition in India?", o: ["By trusting their attractive promotional videos.", "By cross-checking their Corporate Identification Number (CIN) on the MCA website."], ans: 1, exp: "The Ministry of Corporate Affairs (MCA) database lists all legally registered entities." },
+            { q: "If an investment app promises 2% daily compound profit guaranteed, is it safe?", o: ["Yes, modern algorithmic trading makes it possible.", "No, guaranteed fixed daily profits are mathematically unsustainable and represent Ponzi schemes."], ans: 1, exp: "Legitimate trading involves market fluctuations; fixed high returns are major red flags." },
+            { q: "Why should you never search for customer support contacts on random Google search images?", o: ["They might be outdated and broken links.", "Scammers post fake support numbers on Google Maps to intercept help requests and steal OTPs."], ans: 1, exp: "Always look for support inside the official app or verified website domains." },
+            { q: "What is a 'refund scam' or double deposit error scam?", o: ["A helpful process where support helps clear errors.", "A scammer claims they 'accidentally' sent you extra money and begs you to return it."], ans: 1, exp: "Scammers use fake SMS notifications to trick you into transferring your real balance." },
+            { q: "If a stranger on Telegram invites you to a VIP earning group with inside tips, what is the best step?", o: ["Join immediately and place small trial bets.", "Report and block the user; private tip groups are designed to manipulate trade outcomes."], ans: 1, exp: "Private trading/gaming tip groups are heavily controlled to drain user funds." },
+            { q: "How do untrusted apps keep users trapped even after they earn the payout minimum?", o: ["They process payments in small batches over weeks.", "They endlessly raise the minimum limit or demand premium account fees to unlock."], ans: 1, exp: "Endlessly shifting goals is a classic stalling tactic of fraudulent projects." },
+            { q: "Is 'Affiliate Marketing' completely safe and zero-investment?", o: ["No, it requires heavy joining fees to unlock link generation.", "Yes, authentic affiliate programs are free to join; you earn commissions on actual sales."], ans: 1, exp: "Genuine affiliate programs like Amazon Associates have zero entry fees." },
+            { q: "What is the best way to handle your UPI PIN?", o: ["Save it in your phone contacts under a secure name.", "Never share it with anyone, and remember it is only used to deduct/send money, never receive."], ans: 1, exp: "UPI PIN is strictly a debit authorization key. Receiving money requires zero PIN inputs." },
+            { q: "Why do gaming apps require you to verify your identity (KYC)?", o: ["To spy on your family and private details.", "To comply with tax laws (TDS) and anti-money laundering regulations in India."], ans: 1, exp: "Government rules require verified identity checks for processing cash withdrawals." },
+            { q: "What is the risk of using 'modded' or hacked versions of earning apps?", o: ["None, they unlock free premium features safely.", "They usually contain hidden spyware that logs your keystrokes and bank passwords."], ans: 1, exp: "Modded APKs are modified by anonymous programmers and present high virus risks." },
+            { q: "What is the main goal of EarnGuide Pro application?", o: ["To distribute free direct promotional download codes.", "To educate consumers so they can identify, avoid, and report online financial traps."], ans: 1, exp: "EarnGuide Pro is 100% focused on consumer awareness and educational safety guidance." }
         ],
         hi: [
-            {
-                q: "यदि कोई अज्ञात ऐप व्हाट्सएप पर एपीके (APK) फाइल भेजकर ₹500 बोनस का दावा करे, तो आपको क्या करना चाहिए?",
-                o: ["तुरंत इंस्टॉल करें क्योंकि ₹500 मुफ़्त मिल रहे हैं।", "फाइल को डिलीट करें, क्योंकि यह दुर्भावनापूर्ण मालवेयर हो सकता है।"],
-                ans: 1,
-                exp: "प्ले स्टोर के बाहर से असुरक्षित एपीके डाउनलोड करना आपके फोन डेटा के लिए बेहद रिस्की है।"
-            },
-            {
-                q: "भारतीय आयकर कानून (Section 194BA) के अनुसार ऑनलाइन गेमिंग से हुई शुद्ध जीत पर कितना प्रतिशत टीडीएस (TDS) कटता है?",
-                o: ["केवल 5% सामान्य कर।", "सीधे 30% टीडीएस नकद निकासी पर स्वतः कट जाता है।"],
-                ans: 1,
-                exp: "भारत सरकार शुद्ध मुनाफे पर विथड्रॉल के वक्त 30% का सीधा कर काटती है।"
-            },
-            {
-                q: "चमकदार विज्ञापनों में दिखाया जाने वाला 'एविएटर (Aviator)' और 'कलर प्रेडिक्शन' असल में क्या है?",
-                o: ["यह कौशल आधारित वास्तविक खेल है।", "यह पूरी तरह से नियंत्रित एल्गोरिद्म वाले वित्तीय धोखे हैं।"],
-                ans: 1,
-                exp: "ये ऐप केवल शुरुआत में जीतने देते हैं और फिर जानबूझकर आपको भारी वित्तीय नुकसान में धकेलते हैं।"
-            },
-            {
-                q: "खेलने के लिए अपनी जेब से पैसे लगाने (Money Deposit) के बारे में सुरक्षा विशेषज्ञों की क्या सलाह है?",
-                o: ["हमेशा अधिक मात्रा में डिपॉजिट करके खेलना चाहिए।", "कभी भी पैसा डिपॉजिट न करें; हमेशा मुफ़्त या ट्रायल विकल्प खेलें।"],
-                ans: 1,
-                exp: "जेब से नुकसान और लत से बचने का यही एकमात्र सुरक्षित तरीका है।"
-            }
+            { q: "यदि कोई ऐप व्हाट्सएप पर एपीके (APK) फाइल भेजकर ₹500 बोनस का दावा करे, तो आपको क्या करना चाहिए?", o: ["तुरंत इंस्टॉल करें क्योंकि ₹500 मुफ़्त मिल रहे हैं।", "फाइल को डिलीट करें, क्योंकि यह दुर्भावनापूर्ण मालवेयर हो सकता है।"], ans: 1, exp: "प्ले स्टोर के बाहर से असुरक्षित एपीके डाउनलोड करना आपके फोन डेटा के लिए बेहद रिस्की है।" },
+            { q: "भारतीय आयकर कानून (Section 194BA) के अनुसार ऑनलाइन गेमिंग से हुई शुद्ध जीत पर कितना प्रतिशत टीडीएस (TDS) कटता है?", o: ["केवल 5% सामान्य कर।", "सीधे 30% टीडीएस नकद निकासी पर स्वतः कट जाता है।"], ans: 1, exp: "भारत सरकार शुद्ध मुनाफे पर विथड्रॉल के वक्त 30% का सीधा कर काटती है।" },
+            { q: "चमकदार विज्ञापनों में दिखाया जाने वाला 'एविएटर (Aviator)' और 'कलर प्रेडिक्शन' असल में क्या है?", o: ["यह कौशल आधारित वास्तविक खेल है।", "यह पूरी तरह से नियंत्रित एल्गोरिद्म वाले वित्तीय धोखे हैं।"], ans: 1, exp: "ये ऐप केवल शुरुआत में जीतने देते हैं और फिर जानबूझकर आपको भारी वित्तीय नुकसान में धकेलते हैं।" },
+            { q: "खेलने के लिए अपनी जेब से पैसे लगाने (Money Deposit) के बारे में सुरक्षा विशेषज्ञों की क्या सलाह है?", o: ["हमेशा अधिक मात्रा में डिपॉजिट करके खेलना चाहिए।", "कभी भी पैसा डिपॉजिट न करें; हमेशा मुफ़्त या ट्रायल विकल्प खेलें।"], ans: 1, exp: "जेब से नुकसान और लत से बचने का यही एकमात्र सुरक्षित तरीका है।" },
+            { q: "यदि कोई ऐप आपकी कमाई निकालने से पहले 'प्रोसेसिंग' या 'एक्टिवेशन' फीस मांगता है, तो वह क्या है?", o: ["यह एक सामान्य बैंक प्रक्रिया है।", "यह एक एडवांस फीस घोटाला है; असली प्लेटफॉर्म पैसे निकालने के लिए शुल्क नहीं मांगते।"], ans: 1, exp: "भुगतान जारी करने के लिए पहले पैसे मांगना धोखाधड़ी का सबसे बड़ा संकेत है।" },
+            { q: "असुरक्षित ऐप्स आपके कॉन्टैक्ट्स और एसएमएस (SMS) जैसी अनुमतियां क्यों मांगते हैं?", o: ["आपके डेटा का सुरक्षित बैकअप लेने के लिए।", "आपके डेटा को चुराने और बाद में ब्लैकमेल या परेशान करने के लिए।"], ans: 1, exp: "संदिग्ध ऐप्स आपकी निजी जानकारी का दुरुपयोग कर आपको ब्लैकमेल कर सकते हैं।" },
+            { q: "ऑनलाइन बोर्ड गेम्स (जैसे लूडो) में 'RNG सर्टिफिकेट' का क्या अर्थ है?", o: ["यह गारंटी देता है कि आप 50% बार निश्चित रूप से जीतेंगे।", "यह सुनिश्चित करता है कि खेल के अंक निष्पक्ष हैं और किसी के पक्ष में प्रोग्राम नहीं हैं।"], ans: 1, exp: "RNG (रैंडम नंबर जनरेटर) गेमप्ले में पूर्ण निष्पक्षता और यादृच्छिकता सुनिश्चित करता है।" },
+            { q: "भारत के किन राज्यों में सशुल्क रियल-मनी टूर्नामेंट्स पर प्रतिबंध लागू है?", o: ["भारत के किसी भी राज्य में कोई प्रतिबंध नहीं है।", "असम, ओडिशा, तेलंगाना, आंध्र प्रदेश आदि राज्यों में रियल-मनी खेलों पर प्रतिबंध है।"], ans: 1, exp: "कई राज्यों ने स्थानीय कानूनों के तहत पैसे वाले गेम्स पर कानूनी रोक लगाई हुई है।" },
+            { q: "व्हाट्सएप पर मिलने वाला टास्क घोटाला (जैसे यूट्यूब वीडियो 'लाइक' करने पर ₹50) क्या है?", o: ["एक वास्तविक और आसान विज्ञापन जॉब।", "शुरुआत में छोटा लालच देकर बाद में वीआईपी फीस के नाम पर बड़ी ठगी का जाल।"], ans: 1, exp: "टास्क स्कैमर्स शुरुआत में विश्वास जीतने के लिए छोटा भुगतान करते हैं, फिर बड़ा चूना लगाते हैं।" },
+            { q: "फर्जी 'कैप्चा टाइपिंग' या डेटा एंट्री जॉब्स की सबसे बड़ी पहचान क्या है?", o: ["वे सीधे बैंक ट्रांसफर से भुगतान करते हैं।", "वे काम शुरू करने से पहले आपसे 'सिक्योरिटी मनी' या रजिस्ट्रेशन शुल्क मांगते हैं।"], ans: 1, exp: "कोई भी असली नौकरी देने वाली कंपनी काम देने के लिए अग्रिम पैसे नहीं मांगती।" },
+            { q: "कंप्यूटर के बिना फोन ऐप में 'क्लाउड माइनिंग' द्वारा भारी मुनाफे का दावा क्या होता है?", o: ["यह मोबाइल प्रोसेसर से असली बिटकौइन माइन करता है।", "यह केवल फर्जी माइनिंग स्क्रीन दिखाकर नए निवेशों पर आधारित पोंजी स्कीम है।"], ans: 1, exp: "क्रिप्टो माइनिंग के लिए भारी औद्योगिक हार्डवेयर चाहिए, यह किसी मोबाइल ऐप से संभव नहीं है।" },
+            { q: "वेबसाइट के एड्रेस बार में 'HTTPS' या 'ताले' के निशान का क्या मतलब है?", o: ["यह प्रमाणित करता है कि वेबसाइट पूरी तरह से असली और सुरक्षित है।", "यह केवल डेटा ट्रांसफर को सुरक्षित बनाता है, पर वेबसाइट फिर भी फर्जी हो सकती है।"], ans: 1, exp: "HTTPS केवल डेटा को एन्क्रिप्ट करता है, यह वेबसाइट के मालिक की ईमानदारी साबित नहीं करता।" },
+            { q: "पैसे भेजने का दावा करने वाले किसी खरीदार द्वारा भेजा गया 'क्यूआर (QR) कोड' क्या करता है?", o: ["इसे स्कैन करते ही आपके खाते में पैसे आ जाएंगे।", "यह आपके खाते से पैसे काटने की रिक्वेस्ट है, पिन डालते ही पैसे कट जाएंगे।"], ans: 1, exp: "क्यूआर कोड स्कैन करके यूपीआई पिन डालने से हमेशा पैसे कटते हैं, कभी प्राप्त नहीं होते।" },
+            { q: "ऑनलाइन सुरक्षित और शून्य-जोखिम कमाई का सबसे बेहतरीन और स्थायी तरीका क्या है?", o: ["सट्टेबाजी और कलर प्रेडिक्शन गेम्स खेलना।", "अनुवाद, ग्राफिक डिजाइन, या राइटिंग जैसे कौशल सीखकर फ्रीलांसिंग करना।"], ans: 1, exp: "कौशल-आधारित काम (Freelancing) में कोई आर्थिक जोखिम नहीं है और यह स्थायी करियर देता है।" },
+            { q: "टेलीग्राम पर पोस्ट किए जाने वाले 'पेमेंट स्क्रीनशॉट' की सच्चाई क्या है?", o: ["ये भुगतान का असली और प्रामाणिक प्रमाण होते हैं।", "ये लोगों में लालच पैदा करने के लिए ऑनलाइन जनरेटर द्वारा बनाए गए फर्जी स्क्रीनशॉट हो सकते हैं।"], ans: 1, exp: "फर्जी रसीदें और भुगतान स्क्रीनशॉट इंटरनेट पर सेकंडों में बनाए जा सकते हैं।" },
+            { q: "माइक्रो-टास्क और सर्वे ऐप्स से कमाई की वास्तविकता क्या है?", o: ["इससे नियमित फुल-टाइम वेतन जितना कमाया जा सकता है।", "इससे अत्यधिक समय देकर केवल छोटी पॉकेट मनी (चाय-पानी का खर्च) ही संभव है।"], ans: 1, exp: "सर्वे और टास्क ऐप्स से बहुत कम आय होती है और यह अत्यधिक समय लेता है।" },
+            { q: "यदि कोई ऐप दावा करे कि 50 दोस्तों को रेफर करने पर मुफ्त आईफोन मिलेगा, तो सच क्या है?", o: ["यह ऐप की बहुत बड़ी और उदार सीमित सेल है।", "यह मुफ्त में ऐप का प्रचार करवाने का तरीका है, अंत में नियम बदलकर ब्लॉक कर दिया जाएगा।"], ans: 1, exp: "रेफरल ट्रैप अक्सर विथड्रॉल या इनाम के नजदीक पहुंचने पर सीमाएं बढ़ा देते हैं।" },
+            { q: "किसी नए ऐप में अपना बैंक खाता या पेटीएम लिंक करने से पहले क्या करना चाहिए?", o: ["तुरंत लिंक करें ताकि पैसा आना शुरू हो सके।", "डेवलपर की रेटिंग जांचें, रिव्यूज पढ़ें, और उनकी सेवा की शर्तें ध्यान से देखें।"], ans: 1, exp: "गहन जांच ही आपके बैंक खातों को अनाधिकृत कटौतियों से सुरक्षित रखती है।" },
+            { q: "ऑनलाइन सुरक्षा के क्षेत्र में 'फिशिंग (Phishing)' का क्या मतलब है?", o: ["बैंक क्रेडेंशियल्स की जांच करने की एक सुरक्षित प्रक्रिया।", "आपके बैंक जैसी दिखने वाली फर्जी वेबसाइट बनाकर आपके पासवर्ड चुराना।"], ans: 1, exp: "फिशिंग असली दिखने वाले नकली वेब पेजों से संवेदनशील जानकारी चुराने का तरीका है।" },
+            { q: "कोई कंपनी भारत सरकार द्वारा पंजीकृत है या नहीं, यह कैसे पता करें?", o: ["कंपनी के शानदार विज्ञापनों और दावों पर विश्वास करके।", "एमसीए (MCA) की आधिकारिक वेबसाइट पर उनके सीआईएन (CIN) नंबर की जांच करके।"], ans: 1, exp: "कॉर्पोरेट मामलों के मंत्रालय (MCA) का डेटाबेस असली कंपनियों की पुष्टि करता है।" },
+            { q: "यदि कोई ऐप रोज़ाना निश्चित 2% मुनाफे की गारंटी दे, तो क्या यह सुरक्षित है?", o: ["हाँ, आधुनिक एल्गोरिदम से ऐसा रिटर्न संभव है।", "नहीं, निश्चित मुनाफा देने का वादा पोंजी स्कीम का संकेत है जो कभी भी बंद हो सकती है।"], ans: 1, exp: "वास्तविक बाज़ार में उतार-चढ़ाव होते हैं; गारंटीड निश्चित रिटर्न पूरी तरह से झूठ है।" },
+            { q: "गूगल पर सर्च करके किसी ऐप का हेल्पडेस्क नंबर निकालना क्यों खतरनाक है?", o: ["नंबर पुराना और अमान्य हो सकता है।", "धोखेबाज गूगल मैप्स पर अपना फर्जी नंबर डाल देते हैं ताकि वे आपका ओटीपी ले सकें।"], ans: 1, exp: "हमेशा सपोर्ट के लिए आधिकारिक ऐप या उनकी अधिकृत वेबसाइट का ही उपयोग करें।" },
+            { q: "ऑनलाइन सपोर्ट के नाम पर होने वाला 'रिफंड स्कैम' क्या है?", o: ["सपोर्ट स्टाफ द्वारा गलती सुधारने की प्रक्रिया।", "स्कैमर दावा करता है कि उसने गलती से ज्यादा पैसे भेज दिए और वापस ट्रांसफर करने को कहता है।"], ans: 1, exp: "जालसाज फर्जी एसएमएस दिखाकर आपको डराते हैं ताकि आप अपने असली पैसे भेज दें।" },
+            { q: "यदि टेलीग्राम पर कोई अजनबी आपको वीआईपी प्रेडिक्शन ग्रुप में जोड़े, तो क्या करें?", o: ["तुरंत ज्वाइन करें और छोटे दांव लगाकर देखें।", "उसे रिपोर्ट और ब्लॉक करें; ये ग्रुप केवल आपकी जमा राशि को डुबाने के लिए बनाए जाते हैं।"], ans: 1, exp: "प्रेडिक्शन और वीआईपी ग्रुप्स पूरी तरह से धोखेबाजों द्वारा कंट्रोल किए जाते हैं।" },
+            { q: "धोखाधड़ी करने वाले ऐप्स न्यूनतम सीमा पार होने पर भी भुगतान क्यों नहीं देते?", o: ["उनकी बैंक सर्वर प्रणाली बहुत धीमी होती है।", "वे जानबूझकर विथड्रॉल लिमिट बढ़ा देते हैं या प्रीमियम अपग्रेड के नाम पर और पैसे मांगते हैं।"], ans: 1, exp: "भुगतान को टालने के लिए नियमों को लगातार बदलना धोखेबाज ऐप्स की पहचान है।" },
+            { q: "क्या 'एफिलिएट मार्केटिंग (Affiliate Marketing)' पूर्णतः मुफ्त और सुरक्षित है?", o: ["नहीं, लिंक प्राप्त करने के लिए बड़ी फीस देनी पड़ती है।", "हाँ, प्रामाणिक एफिलिएट प्रोग्राम (जैसे Amazon) पूरी तरह से मुफ्त और सुरक्षित होते हैं।"], ans: 1, exp: "वैध एफिलिएट प्रोग्राम्स में कोई रजिस्ट्रेशन चार्ज या अग्रिम फीस नहीं होती।" },
+            { q: "आपको अपना यूपीआई पिन (UPI PIN) कैसे संभालना चाहिए?", o: ["इसे सुरक्षित नाम से फोन के कॉन्टैक्ट्स में लिख लें।", "इसे किसी को न बताएं, और याद रखें कि पिन केवल पैसे भेजने के लिए होता है, पाने के लिए नहीं।"], ans: 1, exp: "यूपीआई पिन आपके खाते से पैसे निकालने की चाबी है, पैसे प्राप्त करने के लिए पिन नहीं चाहिए।" },
+            { q: "अर्निंग ऐप्स में केवाईसी (KYC/पहचान पत्र) वेरिफिकेशन क्यों मांगा जाता है?", o: ["आपकी पारिवारिक और निजी जिंदगी पर नजर रखने के लिए।", "टैक्स कानूनों (TDS) और वित्तीय नियमों का पालन करने के लिए।"], ans: 1, exp: "सरकार के टीडीएस नियमों के कारण विथड्रॉल के वक्त कानूनी पहचान सत्यापन जरूरी होता है।" },
+            { q: "अर्निंग ऐप्स के 'मोड (Modded/Hacked)' वर्शन इस्तेमाल करने का क्या खतरा है?", o: ["कोई खतरा नहीं है, इससे मुफ्त में फीचर्स खुल जाते हैं।", "इनमें कीलॉगर और स्पायवेयर होते हैं जो आपके बैंक पासवर्ड चोरी कर सकते हैं।"], ans: 1, exp: "मॉडिफाइड फाइल्स असुरक्षित कोडर्स द्वारा बनाई जाती हैं और फोन सुरक्षा के लिए खतरा हैं।" },
+            { q: "EarnGuide Pro एप्लीकेशन का मूल लक्ष्य क्या है?", o: ["विभिन्न गेम्स के प्रोमोशनल डाउनलोड लिंक बांटना।", "उपभोक्ताओं को शिक्षित करना ताकि वे वित्तीय धोखाधड़ी से बच सकें।"], ans: 1, exp: "EarnGuide Pro का एकमात्र उद्देश्य पूरी तरह से शैक्षणिक और उपभोक्ता हित में मार्गदर्शन प्रदान करना है।" }
         ]
     };
 
@@ -797,42 +859,86 @@
 
     const faqData = {
         en: [
-            {
-                q: "1. Can playing online games really make you a millionaire?",
-                a: "Absolutely not. Advertisements claiming easy wealth from casual gaming are fabricated. Most participants lose money in pay-to-play structures. It should strictly be treated as non-monetary leisure."
-            },
-            {
-                q: "2. How does the TDS tax rule apply to gaming withdrawals?",
-                a: "Under Section 194BA, a flat 30% Tax Deducted at Source (TDS) is charged immediately on your 'Net Winnings' when withdrawing. This is legally auto-debited by certified applications."
-            },
-            {
-                q: "3. How safe are apps available on Google Play Store?",
-                a: "Google maintains stringent safety checks and bans direct betting/deposit engines in India unless properly certified. However, users must still avoid sharing bank details in untested apps."
-            },
-            {
-                q: "4. Which Indian states restrict cash-payout tournaments?",
-                a: "States including Assam, Odisha, Telangana, Sikkim, Nagaland, and Andhra Pradesh enforce state laws restricting paid real-money tournament structures."
-            }
+            { q: "1. Can playing online mobile games really make you a millionaire?", a: "Absolutely not. Advertisements claiming easy wealth from casual gaming are fabricated. Most participants lose money in pay-to-play structures. It should strictly be treated as non-monetary leisure." },
+            { q: "2. How does the TDS tax rule apply to gaming withdrawals?", a: "Under Section 194BA, a flat 30% Tax Deducted at Source (TDS) is charged immediately on your 'Net Winnings' when withdrawing. This is legally auto-debited by certified applications." },
+            { q: "3. How safe are apps available on Google Play Store?", a: "Google maintains stringent safety checks and bans direct betting/deposit engines in India unless properly certified. However, users must still avoid sharing bank details in untested apps." },
+            { q: "4. Which Indian states restrict cash-payout tournaments?", a: "States including Assam, Odisha, Telangana, Sikkim, Nagaland, and Andhra Pradesh enforce state laws restricting paid real-money tournament structures." },
+            { q: "5. What are reward-based microtask applications?", a: "These apps give you points for completing tasks like trying new software or answering sponsored surveys. They are free to join but offer extremely small rewards (₹10 to ₹40 daily)." },
+            { q: "6. Why do some apps ask for my PAN card during withdrawals?", a: "To legally deduct and credit TDS to your income tax profile, registered Indian apps require PAN validation under financial regulations." },
+            { q: "7. Are color prediction websites legal in India?", a: "No, color prediction platforms are categorized as illegal gambling and betting sites, often operating through overseas servers with zero consumer protection." },
+            { q: "8. How do I identify a fake online data entry job?", a: "If the employer demands a security deposit, laptop fee, or training fee before starting work, it is 100% a fraudulent advance-fee scam." },
+            { q: "9. What is RNG certification in online multiplayer games?", a: "RNG (Random Number Generator) certification ensures that the digital dice throws or card deals are completely random and unbiased, audited by international labs." },
+            { q: "10. Why do captcha typing jobs pay so little or not at all?", a: "Most captcha jobs are scams designed to get free automated data entry. They set high payment thresholds and then block your account with fake policy violations." },
+            { q: "11. What are the best skills for genuine zero-risk freelancing?", a: "Skills like Content Writing, Proofreading, Language Translation, Web Design, and Video Editing are highly valued on genuine sites like Fiverr and Upwork." },
+            { q: "12. Do online survey apps sell my personal phone data?", a: "Untrusted and uncertified survey platforms might sell your demographics to spam marketing agencies. Always read their Privacy Policy carefully before sharing information." },
+            { q: "13. Can I build a full-time career playing fantasy sports?", a: "No. Fantasy sports depend heavily on statistics and match variables. Treating them as a career is dangerous due to severe financial volatility and lack of guaranteed returns." },
+            { q: "14. What are the warning signs of a Ponzi/investment app scam?", a: "Guaranteed high daily compound interest, aggressive multi-level referral commissions, and lack of real product descriptions are typical signs of a Ponzi scheme." },
+            { q: "15. How do I report online financial cyber frauds in India?", a: "You can officially report any internet cyber financial theft or fraud on the Government's national portal at cybercrime.gov.in or by calling the helpline 1930." },
+            { q: "16. Can downloading external APK links leak my phone banking password?", a: "Yes, external modded APKs often package background keyboard logging software (keyloggers) that captures your bank details and redirects security OTPs." },
+            { q: "17. Why do some apps hold withdrawals in 'Pending' indefinitely?", a: "Fake applications use this stalling technique to keep you engaging with ads. They never intend to pay and eventually delete accounts with fake excuses." },
+            { q: "18. How do QR code scanning scams operate on online sale platforms?", a: "Scammers pretend to be buyers, send you a QR code, and tell you to scan it to 'receive' money. Scanning it actually authorizes a debit and steals your cash." },
+            { q: "19. Is Affiliate marketing completely safe and legal?", a: "Yes. Authentic affiliate marketing (like Amazon Associates) is completely legal and free. You earn a direct commission when customers purchase via your links." },
+            { q: "20. How does EarnGuide Pro ensure my privacy?", a: "EarnGuide Pro is 100% local. We do not transmit, collect, or upload any personal data. All calculations and features run entirely inside your browser's sandboxed environment." }
         ],
         hi: [
-            {
-                q: "१. क्या गेम खेलकर सच में करोड़पति बना जा सकता है?",
-                a: "बिल्कुल नहीं। चमकदार विज्ञापनों में दिखाया गया यह दावा पूरी तरह से काल्पनिक है। साधारणतः बोर्ड गेम या फैंटेसी खेलकर लोग अपना जमा पैसा गँवा बैठते हैं। हमेशा इसे केवल मनोरंजन के रूप में लें।"
-            },
-            {
-                q: "२. TDS टैक्स नियम क्या है और यह कब कटता है?",
-                a: "आयकर नियम Section 194BA के तहत आपके द्वारा गेम खेलकर जीते गए 'शुद्ध लाभ' पर सीधे विथड्रॉल के वक्त 30% TDS काटा जाता है। यह टैक्स ऐप स्वयं काटकर सरकार के पास जमा करता है।"
-            },
-            {
-                q: "३. प्ले स्टोर पर मौजूद ऐप्स कितने सुरक्षित होते हैं?",
-                a: "गूगल प्ले स्टोर की सट्टेबाज़ी नीतियां (Betting Policy) बहुत सख्त हैं। प्ले स्टोर पर केवल प्रमाणित कौशल वाले ऐप्स को ही जगह मिलती है। लेकिन कभी भी बिना रिसर्च किए किसी ऐप में बैंक एकाउंट लिंक न करें।"
-            },
-            {
-                q: "४. कौन से भारतीय राज्यों में पैसे वाले टूर्नामेंट खेलना प्रतिबंधित है?",
-                a: "असम, ओडिशा, तेलंगाना, सिक्किम, नागालैंड, और आंध्र प्रदेश जैसे राज्यों में सशुल्क रियल-मनी गेम्स पर पूर्ण रूप से कानूनी प्रतिबंध लागू है।"
-            }
+            { q: "१. क्या गेम खेलकर सच में करोड़पति बना जा सकता है?", a: "बिल्कुल नहीं। चमकदार विज्ञापनों में दिखाया गया यह दावा पूरी तरह से काल्पनिक है। साधारणतः बोर्ड गेम या फैंटेसी खेलकर लोग अपना जमा पैसा गँवा बैठते हैं। हमेशा इसे केवल मनोरंजन के रूप में लें।" },
+            { q: "२. TDS टैक्स नियम क्या है और यह कब कटता है?", a: "आयकर नियम Section 194BA के तहत आपके द्वारा गेम खेलकर जीते गए 'शुद्ध लाभ' पर सीधे विथड्रॉल के वक्त 30% TDS काटा जाता है। यह टैक्स ऐप स्वयं काटकर सरकार के पास जमा करता है।" },
+            { q: "३. प्ले स्टोर पर मौजूद ऐप्स कितने सुरक्षित होते हैं?", a: "गूगल प्ले स्टोर की सट्टेबाज़ी नीतियां (Betting Policy) बहुत सख्त हैं। प्ले स्टोर पर केवल प्रमाणित कौशल वाले ऐप्स को ही जगह मिलती है। लेकिन कभी भी बिना रिसर्च किए किसी ऐप में बैंक एकाउंट लिंक न करें।" },
+            { q: "४. कौन से भारतीय राज्यों में पैसे वाले टूर्नामेंट खेलना प्रतिबंधित है?", a: "असम, ओडिशा, तेलंगाना, सिक्किम, नागालैंड, और आंध्र प्रदेश जैसे राज्यों में सशुल्क रियल-मनी गेम्स पर पूर्ण रूप से कानूनी प्रतिबंध लागू है।" },
+            { q: "५. रिवॉर्ड-आधारित माइक्रो-टास्क ऐप्स कैसे काम करते हैं?", a: "ये ऐप्स नया सॉफ्टवेयर डाउनलोड करने या प्रायोजित सर्वे भरने पर कुछ पॉइंट्स देते हैं। ये सुरक्षित हैं पर कमाई बहुत ही कम (₹10 से ₹40 प्रतिदिन) होती है।" },
+            { q: "६. विथड्रॉल के समय ऐप पैन कार्ड (PAN Card) क्यों मांगता है?", a: "भारत सरकार के नियमों के अनुसार आपके कमाए गए पैसों का TDS काट कर आपके टैक्स खाते में जोड़ने के लिए ऐप्स को पैन कार्ड की पुष्टि करनी पड़ती है।" },
+            { q: "७. क्या भारत में कलर प्रेडिक्शन वेबसाइटें कानूनी रूप से वैध हैं?", a: "नहीं, कलर प्रेडिक्शन वेबसाइटें पूरी तरह से गैर-कानूनी सट्टेबाजी के अंतर्गत आती हैं। ये भारत के बाहर से संचालित होती हैं जहाँ कोई कानूनी सुरक्षा नहीं मिलती।" },
+            { q: "८. नकली ऑनलाइन वर्क-फ्रॉम-होम जॉब्स की पहचान कैसे करें?", a: "यदि कोई एम्प्लॉयर काम शुरू करने से पहले ट्रेनिंग, लैपटॉप सुरक्षा, या रजिस्ट्रेशन फीस मांगता है, तो वह शत-प्रतिशत फ्रॉड और घोटाला है।" },
+            { q: "९. ऑनलाइन गेम्स में 'RNG' सर्टिफिकेशन क्या होता है?", a: "RNG (रैंडम नंबर जनरेटर) प्रमाणन यह सुनिश्चित करता है कि खेल का पासा या ताश के पत्ते निष्पक्ष और पूरी तरह से यादृच्छिक हैं, और गेम की प्रोग्रामिंग में हेरफेर नहीं किया गया है।" },
+            { q: "१०. कैप्चा टाइपिंग जॉब्स में पैसे क्यों नहीं मिलते हैं?", a: "अधिकतर कैप्चा वेबसाइटें धोखेबाज होती हैं जो विज्ञापन दिखा कर पैसा कमाती हैं। भुगतान के वक्त वे खाते को ब्लॉक कर देती हैं या विथड्रॉल सीमा बहुत अधिक बढ़ा देती हैं।" },
+            { q: "११. असली फ्रीलांसिंग के लिए कौन से कौशल सीखें?", a: "कंटेंट राइटिंग, प्रूफ़रीडिंग, अनुवाद (Translation), वेब डिजाइनिंग, और वीडियो एडिटिंग जैसी स्किल्स सीखकर आप बिना किसी फीस के Fiverr या Upwork पर वास्तविक काम पा सकते हैं।" },
+            { q: "१२. क्या सर्वे ऐप्स मेरा व्यक्तिगत फोन डेटा बेचते हैं?", a: "कुछ असुरक्षित ऐप्स आपका ईमेल और डेमोग्राफिक डेटा स्पैम कंपनियों को बेच सकते हैं। इसलिए हमेशा किसी भी ऐप में शामिल होने से पहले गोपनीयता नीति पढ़ें।" },
+            { q: "१३. क्या फैंटेसी स्पोर्ट्स को फुल-टाइम करियर बनाया जा सकता है?", a: "बिल्कुल नहीं। फैंटेसी स्पोर्ट्स में वित्तीय जोखिम अत्यधिक होता है और मुनाफे की कोई निश्चित गारंटी नहीं होती। इसे केवल कभी-कभार मनोरंजन के रूप में खेलें।" },
+            { q: "१४. पोंजी/निवेश घोटाले वाले ऐप्स के मुख्य लक्षण क्या हैं?", a: "बिना जोखिम के रोज़ाना निश्चित भारी रिटर्न का वादा, आक्रामक रेफरल बोनस और कंपनी का कोई असली पता या प्रोडक्ट न होना पोंजी स्कीम की बड़ी पहचान है।" },
+            { q: "१५. भारत में ऑनलाइन वित्तीय धोखाधड़ी की शिकायत कहाँ दर्ज करें?", a: "आप भारत सरकार के राष्ट्रीय साइबर अपराध पोर्टल cybercrime.gov.in पर शिकायत दर्ज कर सकते हैं या तुरंत राष्ट्रीय हेल्पलाइन नंबर 1930 पर कॉल कर सकते हैं।" },
+            { q: "१६. क्या बाहरी लिंक से एपीके (APK) डाउनलोड करने से पासवर्ड लीक हो सकते हैं?", a: "हाँ, मोड एपीके फाइल्स में की-लॉगर्स सॉफ्टवेयर छुपे हो सकते हैं जो आपके बैंक के पासवर्ड और मैसेज में आने वाले ओटीपी (OTP) को हैकर्स तक भेजते हैं।" },
+            { q: "१७. कुछ अर्निंग ऐप्स पैसे भेजने की रिक्वेस्ट को 'Pending' में क्यों रखते हैं?", a: "नकली ऐप्स विथड्रॉल को पेंडिंग रखकर आपसे विज्ञापन दिखवाते रहते हैं ताकि वे खुद कमा सकें। वे अंततः भुगतान नहीं करते और तरह-तरह के बहाने बनाते हैं।" },
+            { q: "१८. ऑनलाइन ओएलएक्स जैसी साइट्स पर क्यूआर कोड फ्रॉड क्या है?", a: "ठग खुद को खरीदार बताकर आपको एक क्यूआर कोड भेजते हैं और कहते हैं कि इसे स्कैन करने पर पैसे मिलेंगे। इसे स्कैन कर पिन डालते ही आपके खाते से पैसे कट जाते हैं।" },
+            { q: "१९. क्या एफिलिएट मार्केटिंग (Affiliate Marketing) पूरी तरह सुरक्षित है?", a: "हाँ। असली एफिलिएट मार्केटिंग (जैसे Amazon Associates) 100% फ्री और कानूनी है। इसमें सामान बिकने पर आपको सीधा कमीशन मिलता है।" },
+            { q: "२०. EarnGuide Pro मेरी प्राइवेसी कैसे सुनिश्चित करता है?", a: "यह एप्लीकेशन पूरी तरह से आपके फोन के अंदर लोकल चलता है। हम कोई डेटा सर्वर पर अपलोड या इकट्ठा नहीं करते। यह 100% सुरक्षित और केवल ज्ञानवर्धक है।" }
         ]
     };
+
+    // Immediately dismiss any active toast and set new text
+    function showToast(message, type = 'success') {
+        hideToast(); // Safely clear and hide previous toast instantly
+        
+        let toast = document.getElementById('toast');
+        let icon = document.getElementById('toastIcon');
+        let msgSpan = document.getElementById('toastMsg');
+        
+        msgSpan.innerText = message;
+        if (type === 'success') {
+            icon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
+            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
+        } else {
+            icon.className = "fa-solid fa-triangle-exclamation text-rose-500 text-base";
+            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-rose-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
+        }
+
+        // Reduced dismissal window to 1.8 seconds for optimal layout speed
+        toastTimeout = setTimeout(() => {
+            hideToast();
+        }, 1800);
+    }
+
+    // Explicit and immediate toast dismissal
+    function hideToast() {
+        let toast = document.getElementById('toast');
+        if (toast) {
+            toast.classList.add('opacity-0');
+            toast.classList.add('pointer-events-none');
+        }
+        if (toastTimeout) {
+            clearTimeout(toastTimeout);
+            toastTimeout = null;
+        }
+    }
 
     function renderAppText() {
         const t = dictionary[currentLang];
@@ -879,7 +985,7 @@
         document.getElementById('calc-est-pay-lbl').innerText = t.calc_est_pay;
         document.getElementById('calc-est-risk-lbl').innerText = t.calc_est_risk;
 
-        // Game Tab Updates
+        // Math Game Tab Updates
         document.getElementById('game-headline').innerText = t.game_headline;
         document.getElementById('game-desc').innerText = t.game_desc;
         document.getElementById('game-score-lbl').innerText = t.game_score_lbl;
@@ -896,13 +1002,6 @@
         document.getElementById('game-true-btn').innerText = t.game_true;
         document.getElementById('game-false-btn').innerText = t.game_false;
 
-        // Advisor / Chatbot Updates
-        document.getElementById('bot-panel-title').innerText = t.bot_panel_title;
-        document.getElementById('bot-active-status').innerText = t.bot_active;
-        document.getElementById('bot-chat-header').innerText = t.bot_header;
-        document.getElementById('bot-chat-sub').innerText = t.bot_sub;
-        document.getElementById('chatInput').placeholder = t.bot_placeholder;
-
         // FAQs Updates
         document.getElementById('faq-headline').innerText = t.faq_headline;
 
@@ -910,8 +1009,16 @@
         document.getElementById('nav-lbl-home').innerText = t.nav_home;
         document.getElementById('nav-lbl-quiz').innerText = t.nav_quiz;
         document.getElementById('nav-lbl-game').innerText = t.nav_game;
-        document.getElementById('nav-lbl-bot').innerText = t.nav_bot;
+        document.getElementById('nav-lbl-memory').innerText = t.nav_memory;
         document.getElementById('nav-lbl-laws').innerText = t.nav_laws;
+
+        // Memory game updates
+        document.getElementById('memory-headline').innerText = t.memory_headline;
+        document.getElementById('memory-desc').innerText = t.memory_desc;
+        document.getElementById('memory-moves-lbl').innerText = t.memory_moves;
+        document.getElementById('memory-matches-lbl').innerText = t.memory_matches;
+        document.getElementById('memory-best-lbl').innerText = t.memory_best;
+        document.getElementById('memory-reset-btn').innerText = t.memory_reset;
 
         // Trigger dynamic sub-elements
         renderArticlesList();
@@ -1003,6 +1110,7 @@
     }
 
     function toggleLanguage() {
+        hideToast(); // Remove any lingering toast instantly
         playSound('toggle');
         currentLang = (currentLang === 'hi') ? 'en' : 'hi';
         document.getElementById('lang-btn-text').innerText = (currentLang === 'hi') ? 'EN' : 'हि';
@@ -1010,29 +1118,8 @@
         // Re-render UI Elements
         renderAppText();
         resetQuiz();
-        resetChatIntro();
+        initMemoryGame();
         showToast(currentLang === 'hi' ? "भाषा बदली गई: हिंदी" : "Language switched to English", "success");
-    }
-
-    function showToast(message, type = 'success') {
-        let toast = document.getElementById('toast');
-        let icon = document.getElementById('toastIcon');
-        let msgSpan = document.getElementById('toastMsg');
-        const t = dictionary[currentLang];
-        
-        msgSpan.innerText = message;
-        if (type === 'success') {
-            icon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
-            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
-        } else {
-            icon.className = "fa-solid fa-triangle-exclamation text-rose-500 text-base";
-            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-rose-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
-        }
-
-        setTimeout(() => {
-            toast.classList.add('opacity-0');
-            toast.classList.add('pointer-events-none');
-        }, 2200);
     }
 
     function toggleFaq(id) {
@@ -1050,6 +1137,7 @@
     }
 
     function toggleTheme() {
+        hideToast(); // Avoid lingering text overlaps when switching themes
         playSound('toggle');
         const html = document.documentElement;
         const icon = document.getElementById('theme-icon');
@@ -1101,6 +1189,7 @@
     }
 
     function changeScreen(screenId) {
+        hideToast(); // Instantly clears notifications upon transition
         playSound('click');
         
         // Hide all screens
@@ -1118,6 +1207,10 @@
             endGame();
         }
 
+        if (screenId === 'memory') {
+            initMemoryGame();
+        }
+
         // Active state styles for footer buttons
         document.querySelectorAll('nav button').forEach(btn => {
             btn.classList.remove('text-amber-500');
@@ -1132,6 +1225,7 @@
     }
 
     function toggleHelpful(btn) {
+        hideToast();
         playSound('success');
         const t = dictionary[currentLang];
         const span = btn.querySelector('span');
@@ -1148,6 +1242,7 @@
     }
 
     function copyResourceLink() {
+        hideToast();
         const tempInput = document.createElement("input");
         tempInput.value = "https://onlinepaisekaisekamaye.com/";
         document.body.appendChild(tempInput);
@@ -1187,11 +1282,25 @@
         }, 1000);
     }
 
+    // Fisher-Yates randomization algorithm for the Quiz Pool
+    function shuffleQuizQuestions() {
+        const poolCount = quizData[currentLang].length;
+        shuffledIndices = [];
+        for (let i = 0; i < poolCount; i++) {
+            shuffledIndices.push(i);
+        }
+        for (let i = shuffledIndices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
+        }
+    }
+
     function renderQuizQuestion() {
         const pool = quizData[currentLang];
         const t = dictionary[currentLang];
 
-        if (currentQuizIndex >= pool.length) {
+        // End session once the session limit (10) or total pool limits are reached
+        if (currentQuizIndex >= QUIZ_SESSION_LENGTH || currentQuizIndex >= pool.length) {
             clearInterval(quizTimer);
             document.getElementById('quiz-progress-text').innerText = (currentLang === 'hi') ? "क्विज़ समाप्त" : "Quiz Finished";
             document.getElementById('quiz-options').style.display = "none";
@@ -1203,17 +1312,21 @@
             resultBox.classList.remove('hidden');
             
             desc.innerHTML = (currentLang === 'hi') 
-                ? `आपने <b>${pool.length} में से ${quizScore}</b> प्रश्नों के सही उत्तर दिए। <br><br><b>सुरक्षा नियम:</b> कभी भी किसी अर्निंग दावे पर आंख मूंद कर भरोसा न करें। हमेशा सतर्क रहें!`
-                : `You answered <b>${quizScore} out of ${pool.length}</b> questions correctly. <br><br><b>Safety Rule:</b> Never trust quick financial reward claims blindly. Stay alert!`;
+                ? `आपने <b>${QUIZ_SESSION_LENGTH} में से ${quizScore}</b> प्रश्नों के सही उत्तर दिए। <br><br><b>सुरक्षा नियम:</b> कभी भी किसी अर्निंग दावे पर आंख मूंद कर भरोसा न करें। हमेशा सतर्क रहें!`
+                : `You answered <b>${quizScore} out of ${QUIZ_SESSION_LENGTH}</b> questions correctly. <br><br><b>Safety Rule:</b> Never trust quick financial reward claims blindly. Stay alert!`;
             return;
         }
 
         document.getElementById('quiz-timer-box').style.display = "flex";
-        let activeQ = pool[currentQuizIndex];
-        document.getElementById('quiz-progress-text').innerText = t.quiz_progress + (currentQuizIndex + 1) + t.quiz_progress_of + pool.length;
+        
+        // Fetch question via mapped shuffled indices
+        let realQuestionIndex = shuffledIndices[currentQuizIndex];
+        let activeQ = pool[realQuestionIndex];
+        
+        document.getElementById('quiz-progress-text').innerText = t.quiz_progress + (currentQuizIndex + 1) + t.quiz_progress_of + QUIZ_SESSION_LENGTH;
         document.getElementById('quiz-question').innerText = activeQ.q;
         
-        let progressPercent = ((currentQuizIndex + 1) / pool.length) * 100;
+        let progressPercent = ((currentQuizIndex + 1) / QUIZ_SESSION_LENGTH) * 100;
         document.getElementById('quiz-bar').style.width = `${progressPercent}%`;
 
         let optionsContainer = document.getElementById('quiz-options');
@@ -1232,7 +1345,8 @@
     function submitQuizAnswer(selectedIndex) {
         clearInterval(quizTimer);
         const pool = quizData[currentLang];
-        let activeQ = pool[currentQuizIndex];
+        let realQuestionIndex = shuffledIndices[currentQuizIndex];
+        let activeQ = pool[realQuestionIndex];
         const t = dictionary[currentLang];
         
         if (selectedIndex === activeQ.ans) {
@@ -1252,8 +1366,10 @@
     }
 
     function resetQuiz() {
+        hideToast(); // instanstly clears lingering alerts
         currentQuizIndex = 0;
         quizScore = 0;
+        shuffleQuizQuestions(); // Re-shuffle questions on start/retry
         document.getElementById('quiz-score-badge').innerText = dictionary[currentLang].quiz_score + "0";
         document.getElementById('quiz-options').style.display = "block";
         document.getElementById('quiz-question').style.display = "block";
@@ -1325,7 +1441,6 @@
             result = num1 + num2;
             if (!isCorrect) result += (Math.random() > 0.5 ? 2 : -2);
         } else if (op === '-') {
-            // Keep it positive
             if (num1 < num2) { let temp = num1; num1 = num2; num2 = temp; }
             result = num1 - num2;
             if (!isCorrect) result += (Math.random() > 0.5 ? 1 : -1);
@@ -1336,7 +1451,6 @@
             if (!isCorrect) result += (Math.random() > 0.5 ? 4 : -3);
         }
 
-        // Avoid accidental correct outputs on false branches
         let realAns = 0;
         if (op === '+') realAns = num1 + num2;
         if (op === '-') realAns = num1 - num2;
@@ -1378,81 +1492,123 @@
         }
     }
 
-    function resetChatIntro() {
-        const chatLog = document.getElementById('chatLog');
-        chatLog.innerHTML = `
-            <div class="self-start max-w-[85%] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 p-3 rounded-2xl text-slate-700 dark:text-slate-300 leading-relaxed">
-                ${dictionary[currentLang].bot_intro}
-            </div>
-        `;
+    // MEMORY MATCH GAME FUNCTIONS
+    function initMemoryGame() {
+        memoryMoves = 0;
+        memoryMatches = 0;
+        flippedCards = [];
+        document.getElementById('memory-moves').innerText = memoryMoves;
+        document.getElementById('memory-matches').innerText = `0/${emojis.length}`;
+        document.getElementById('memory-best').innerText = memoryBestScore;
+
+        // Double the emojis list to create 16 items (8 matching pairs)
+        let deck = [...emojis, ...emojis];
+        // Dynamic Shuffle
+        deck.sort(() => Math.random() - 0.5);
+
+        const grid = document.getElementById('memory-grid');
+        grid.innerHTML = '';
+
+        memoryCards = deck.map((emoji, index) => {
+            const card = document.createElement('div');
+            card.className = "aspect-square w-full cursor-pointer relative perspective h-16 sm:h-20";
+            card.dataset.index = index;
+            card.dataset.emoji = emoji;
+
+            card.innerHTML = `
+                <div class="card-inner w-full h-full relative transition-transform duration-300 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                    <!-- Front Cover -->
+                    <div class="card-front absolute inset-0 bg-slate-200 dark:bg-slate-850 rounded-xl flex items-center justify-center text-slate-500 dark:text-amber-500 text-lg sm:text-xl font-bold">
+                        ❓
+                    </div>
+                    <!-- Card Back Cover -->
+                    <div class="card-back absolute inset-0 bg-amber-50 dark:bg-slate-950 rounded-xl flex items-center justify-center text-2xl sm:text-3xl">
+                        ${emoji}
+                    </div>
+                </div>
+            `;
+
+            card.addEventListener('click', () => onCardClicked(card));
+            grid.appendChild(card);
+            return { card, emoji, index, isFlipped: false, isMatched: false };
+        });
     }
 
-    async function dispatchChat() {
-        let inputEl = document.getElementById('chatInput');
-        let text = inputEl.value.trim();
-        if (!text) return;
+    function onCardClicked(cardElement) {
+        const index = cardElement.dataset.index;
+        const cardObj = memoryCards[index];
+
+        // Guard against clicking flipped, matched or already selected pairs
+        if (cardObj.isFlipped || cardObj.isMatched || flippedCards.length >= 2) return;
 
         playSound('click');
-        appendChatLog(text, 'user');
-        inputEl.value = '';
+        flipCard(cardObj, true);
+        flippedCards.push(cardObj);
 
-        let loaderId = 'loader-' + Date.now();
-        const loadTxt = (currentLang === 'hi') ? "वर्चुअल डेटाबेस खंगाल रहा हूँ..." : "Searching database...";
-        appendChatLog(loadTxt, 'loader', loaderId);
-
-        try {
-            // Configured instructions in selected language to respect Play Store standards
-            const rules = `You are 'Virtual Advisor', a premium virtual agent on Indian Online Income laws. You operate currently in language: [${currentLang === 'hi' ? 'Hindi / Hinglish' : 'English'}]. Strictly warn the user against any sort of deposits, upfront fees, or registrations in earning apps. Advocate only for certified, free skill platforms. Respond in a friendly tone in maximum 3 lines. Give transparent truths.`;
-            
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=`;
-            
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: text }] }],
-                    systemInstruction: { parts: [{ text: rules }] }
-                })
-            });
-
-            const rawData = await res.json();
-            const output = rawData.candidates?.[0]?.content?.parts?.[0]?.text || 
-                ((currentLang === 'hi') ? "कनेक्शन में समस्या है। कृपया फिर से प्रयास करें।" : "Connection error. Please try again.");
-
-            document.getElementById(loaderId).remove();
-            appendChatLog(output, 'agent');
-            playSound('success');
-
-        } catch (err) {
-            document.getElementById(loaderId).remove();
-            const errTxt = (currentLang === 'hi') 
-                ? "अभी हमारा वर्चुअल सलाहकार व्यस्त है। रिस्की ऐप्स से हमेशा दूर रहें और सुरक्षित खेलें!"
-                : "Advisor database is temporarily offline. Always stay safe from high-risk apps and never pay money upfront!";
-            appendChatLog(errTxt, 'agent');
+        if (flippedCards.length === 2) {
+            memoryMoves++;
+            document.getElementById('memory-moves').innerText = memoryMoves;
+            checkMemoryMatch();
         }
     }
 
-    function appendChatLog(message, sender, id = null) {
-        let chatLog = document.getElementById('chatLog');
-        let div = document.createElement('div');
-        if (id) div.id = id;
-
-        if (sender === 'user') {
-            div.className = "self-end max-w-[85%] bg-amber-500 text-slate-950 p-3 rounded-2xl font-bold leading-normal";
-        } else if (sender === 'loader') {
-            div.className = "self-start max-w-[85%] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-400 p-3 rounded-2xl animate-pulse";
+    function flipCard(cardObj, state) {
+        cardObj.isFlipped = state;
+        const inner = cardObj.card.querySelector('.card-inner');
+        if (state) {
+            inner.classList.add('card-flipped');
+            inner.classList.add('border-amber-500');
         } else {
-            div.className = "self-start max-w-[85%] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 text-slate-700 dark:text-slate-300 p-3 rounded-2xl leading-relaxed";
+            inner.classList.remove('card-flipped');
+            inner.classList.remove('border-amber-500');
         }
+    }
 
-        div.innerText = message;
-        chatLog.appendChild(div);
-        chatLog.scrollTop = chatLog.scrollHeight;
+    function checkMemoryMatch() {
+        const [card1, card2] = flippedCards;
+
+        if (card1.emoji === card2.emoji) {
+            // Success Match
+            setTimeout(() => {
+                playSound('success');
+                card1.isMatched = true;
+                card2.isMatched = true;
+                flippedCards = [];
+                memoryMatches++;
+                document.getElementById('memory-matches').innerText = `${memoryMatches}/${emojis.length}`;
+
+                // Glow borders green for success matching
+                card1.card.querySelector('.card-inner').classList.add('border-emerald-500', 'bg-emerald-50/50', 'dark:bg-emerald-950/20');
+                card2.card.querySelector('.card-inner').classList.add('border-emerald-500', 'bg-emerald-50/50', 'dark:bg-emerald-950/20');
+
+                if (memoryMatches === emojis.length) {
+                    handleMemoryWin();
+                }
+            }, 500);
+        } else {
+            // Wrong Match
+            setTimeout(() => {
+                playSound('wrong');
+                flipCard(card1, false);
+                flipCard(card2, false);
+                flippedCards = [];
+            }, 900);
+        }
+    }
+
+    function handleMemoryWin() {
+        playSound('success');
+        if (memoryBestScore === '--' || memoryMoves < memoryBestScore) {
+            memoryBestScore = memoryMoves;
+            localStorage.setItem('memoryBestScore', memoryBestScore);
+            document.getElementById('memory-best').innerText = memoryBestScore;
+        }
+        const t = dictionary[currentLang];
+        showToast(t.memory_win + memoryMoves + t.memory_win_moves, "success");
     }
 
     window.onload = function() {
         renderAppText();
-        resetChatIntro();
     }
 </script>
 
