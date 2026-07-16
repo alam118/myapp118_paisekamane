@@ -89,6 +89,25 @@
 </head>
 <body class="flex justify-center items-center min-h-screen bg-slate-900 dark:bg-slate-950 overflow-x-hidden p-0 sm:p-4">
 
+<!-- NET ERROR OFFLINE OVERLAY (Blocks App if Offline) -->
+<div id="offline-overlay" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center p-6 text-center transition-all duration-300">
+    <div class="bg-slate-900 border border-rose-500/30 rounded-3xl p-8 max-w-sm w-full space-y-6 shadow-2xl">
+        <div class="w-16 h-16 bg-rose-500/10 border border-rose-500/30 rounded-2xl flex items-center justify-center mx-auto text-rose-500 text-3xl animate-pulse">
+            <i class="fa-solid fa-wifi-slash"></i>
+        </div>
+        <div class="space-y-2">
+            <h3 class="text-base font-black text-white">इंटरनेट कनेक्शन उपलब्ध नहीं है!</h3>
+            <p class="text-[11px] text-slate-400 leading-relaxed">आगे बढ़ने के लिए कृपया अपने मोबाइल का इंटरनेट या वाईफाई कनेक्ट करें।</p>
+            <div class="border-t border-slate-800/80 my-2 pt-2">
+                <p class="text-[10px] text-slate-500 italic">No Internet connection! Please check your network cables or mobile data options and try again.</p>
+            </div>
+        </div>
+        <button onclick="checkConnection(true)" class="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs rounded-xl shadow-lg transition active:scale-95">
+            <i class="fa-solid fa-rotate-right mr-1.5 animate-spin"></i> दोबारा जांचें / Retry Connection
+        </button>
+    </div>
+</div>
+
 <div class="app-container w-full min-h-screen sm:min-h-[880px] sm:h-[880px] bg-slate-50 dark:bg-[#070b12] text-slate-800 dark:text-slate-100 flex flex-col relative overflow-hidden sm:rounded-3xl transition-all duration-300">
 
     <!-- AUDIO UTILITY -->
@@ -135,7 +154,6 @@
         }
     </script>
 
-    <!-- -->
     <!-- APP HEADER -->
     <header class="bg-white dark:bg-[#0b111e] border-b border-slate-200 dark:border-slate-900 px-4 py-3 flex items-center justify-between sticky top-0 z-30 transition-all duration-300">
         <div class="flex items-center space-x-2">
@@ -170,7 +188,6 @@
     <!-- MAIN SCROLLABLE CONTENT AREA -->
     <main class="flex-1 overflow-y-auto p-4 pb-24 space-y-5">
 
-        <!-- -->
         <!-- TAB 1: ARTICLES & GUIDE (HOME) -->
         <div id="tab-home" class="tab-content space-y-5">
             
@@ -273,7 +290,6 @@
 
         </div>
 
-        <!-- -->
         <!-- TAB 2: INTERACTIVE SAFETY IQ QUIZ & STATISTICAL CALCULATOR -->
         <div id="tab-quiz" class="tab-content space-y-5 hidden">
             
@@ -354,7 +370,6 @@
 
         </div>
 
-        <!-- -->
         <!-- TAB 3: BENIGN MINI-GAME 1 (SPEED MATH RUSH) -->
         <div id="tab-game" class="tab-content space-y-4 hidden">
             <div class="space-y-1">
@@ -417,7 +432,6 @@
 
         </div>
 
-        <!-- -->
         <!-- TAB 4: BENIGN MINI-GAME 2 (MEMORY MATCH GAME) -->
         <div id="tab-memory" class="tab-content space-y-4 hidden">
             <div class="space-y-1">
@@ -457,7 +471,6 @@
             </div>
         </div>
 
-        <!-- -->
         <!-- TAB 5: FAQs & RULES -->
         <div id="tab-laws" class="tab-content space-y-4 hidden">
             <h3 id="faq-headline" class="text-sm font-bold text-slate-800 dark:text-slate-300">अक्सर पूछे जाने वाले सवाल (FAQs) & नीतियां ⚖️</h3>
@@ -470,7 +483,6 @@
 
     </main>
 
-    <!-- -->
     <!-- BOTTOM TAB NAVIGATION -->
     <nav class="bg-white/95 dark:bg-[#0b111e]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-900 absolute bottom-0 left-0 right-0 h-16 flex justify-around items-center px-1 z-30 transition-all">
         
@@ -503,7 +515,7 @@
 </div>
 
 <!-- CUSTOM TOAST NOTIFICATION -->
-<div id="toast" class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-amber-500/30 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-0 pointer-events-none text-xs">
+<div id="toast" class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-amber-500/30 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-0 pointer-events-none text-xs">
     <i id="toastIcon" class="fa-solid fa-circle-check text-amber-500"></i>
     <span id="toastMsg">सफलतापूर्वक!</span>
 </div>
@@ -734,7 +746,7 @@
                 id: "art2",
                 type: "pros-cons",
                 keywords: "survey task rewards mrewards points apps free rewards",
-                title: "mRewards और टास्क ऐप्स: वास्तविकता की जांच",
+                title: "mRewards औरतास्क ऐप्स: वास्तविकता की जांच",
                 desc: "mRewards जैसे ऐप यूज़र्स को नए गेम इंस्टॉल करने या छोटे सर्वे भरने पर रिवॉर्ड कॉइन्स देते हैं। यह 100% मुफ्त और सुरक्षित है, लेकिन कमाई की गति अत्यंत धीमी होती है।",
                 pros: "शून्य निवेश की आवश्यकता, कोई वित्तीय जोखिम नहीं, आसान उपहार कार्ड/UPI निकासी।",
                 cons: "अत्यधिक धीमी कमाई (₹15-₹40 प्रतिदिन), अधिक मोबाइल डेटा और समय खर्च होना।",
@@ -800,7 +812,7 @@
             { q: "यदि कोई ऐप व्हाट्सएप पर एपीके (APK) फाइल भेजकर ₹500 बोनस का दावा करे, तो आपको क्या करना चाहिए?", o: ["तुरंत इंस्टॉल करें क्योंकि ₹500 मुफ़्त मिल रहे हैं।", "फाइल को डिलीट करें, क्योंकि यह दुर्भावनापूर्ण मालवेयर हो सकता है।"], ans: 1, exp: "प्ले स्टोर के बाहर से असुरक्षित एपीके डाउनलोड करना आपके फोन डेटा के लिए बेहद रिस्की है।" },
             { q: "भारतीय आयकर कानून (Section 194BA) के अनुसार ऑनलाइन गेमिंग से हुई शुद्ध जीत पर कितना प्रतिशत टीडीएस (TDS) कटता है?", o: ["केवल 5% सामान्य कर।", "सीधे 30% टीडीएस नकद निकासी पर स्वतः कट जाता है।"], ans: 1, exp: "भारत सरकार शुद्ध मुनाफे पर विथड्रॉल के वक्त 30% का सीधा कर काटती है।" },
             { q: "चमकदार विज्ञापनों में दिखाया जाने वाला 'एविएटर (Aviator)' और 'कलर प्रेडिक्शन' असल में क्या है?", o: ["यह कौशल आधारित वास्तविक खेल है।", "यह पूरी तरह से नियंत्रित एल्गोरिद्म वाले वित्तीय धोखे हैं।"], ans: 1, exp: "ये ऐप केवल शुरुआत में जीतने देते हैं और फिर जानबूझकर आपको भारी वित्तीय नुकसान में धकेलते हैं।" },
-            { q: "खेलने के लिए अपनी जेब से पैसे लगाने (Money Deposit) के बारे में सुरक्षा विशेषज्ञों की क्या सलाह है?", o: ["हमेशा अधिक मात्रा में डिपॉजिट करके खेलना चाहिए।", "कभी भी पैसा डिपॉजिट न करें; हमेशा मुफ़्त या ट्रायल विकल्प खेलें।"], ans: 1, exp: "जेब से नुकसान और लत से बचने का यही एकमात्र सुरक्षित तरीका है।" },
+            { q: "खेलने के लिए अपनी जेब से पैसे लगाने (Money Deposit) के बारे में सुरक्षा विशेषज्ञों की क्या सलाह है?", o: ["हमेशा अधिक मात्रा में डिपॉजिट करके खेलना चाहिए।", "कभी भी पैसा डिपॉजिट न करें; हमेशा मुफ़्त या ट्रायल विकल्प खेलें।"], ans: 1, exp: "जेब से नुकसान और लत से बचने का यही आसान तरीका है।" },
             { q: "यदि कोई ऐप आपकी कमाई निकालने से पहले 'प्रोसेसिंग' या 'एक्टिवेशन' फीस मांगता है, तो वह क्या है?", o: ["यह एक सामान्य बैंक प्रक्रिया है।", "यह एक एडवांस फीस घोटाला है; असली प्लेटफॉर्म पैसे निकालने के लिए शुल्क नहीं मांगते।"], ans: 1, exp: "भुगतान जारी करने के लिए पहले पैसे मांगना धोखाधड़ी का सबसे बड़ा संकेत है।" },
             { q: "असुरक्षित ऐप्स आपके कॉन्टैक्ट्स और एसएमएस (SMS) जैसी अनुमतियां क्यों मांगते हैं?", o: ["आपके डेटा का सुरक्षित बैकअप लेने के लिए।", "आपके डेटा को चुराने और बाद में ब्लैकमेल या परेशान करने के लिए।"], ans: 1, exp: "संदिग्ध ऐप्स आपकी निजी जानकारी का दुरुपयोग कर आपको ब्लैकमेल कर सकते हैं।" },
             { q: "ऑनलाइन बोर्ड गेम्स (जैसे लूडो) में 'RNG सर्टिफिकेट' का क्या अर्थ है?", o: ["यह गारंटी देता है कि आप 50% बार निश्चित रूप से जीतेंगे।", "यह सुनिश्चित करता है कि खेल के अंक निष्पक्ष हैं और किसी के पक्ष में प्रोग्राम नहीं हैं।"], ans: 1, exp: "RNG (रैंडम नंबर जनरेटर) गेमप्ले में पूर्ण निष्पक्षता और यादृच्छिकता सुनिश्चित करता है।" },
@@ -904,35 +916,61 @@
         ]
     };
 
-    // Immediately dismiss any active toast and set new text
+    // Check Network Connection Status
+    function checkConnection(manual = false) {
+        const overlay = document.getElementById('offline-overlay');
+        if (!navigator.onLine) {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            if (manual) {
+                // Instantly show local error message to connect internet
+                showToast(currentLang === 'hi' ? "कनेक्शन नहीं मिला! कृपया इंटरनेट चालू करें।" : "Connection failed! Please enable Internet.", "error");
+            }
+        } else {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            if (manual) {
+                showToast(currentLang === 'hi' ? "कनेक्शन सफल! आप ऑनलाइन हैं।" : "Connection Successful! You are online.", "success");
+            }
+        }
+    }
+
+    // Window Listeners for Internet Connection
+    window.addEventListener('online', () => checkConnection());
+    window.addEventListener('offline', () => checkConnection());
+
+    // Immediately dismiss any active toast and set new text safely using Tailwind class toggling
     function showToast(message, type = 'success') {
-        hideToast(); // Safely clear and hide previous toast instantly
+        hideToast(); // Safely clear previous timers instantly
         
-        let toast = document.getElementById('toast');
-        let icon = document.getElementById('toastIcon');
-        let msgSpan = document.getElementById('toastMsg');
+        const toast = document.getElementById('toast');
+        const icon = document.getElementById('toastIcon');
+        const msgSpan = document.getElementById('toastMsg');
         
         msgSpan.innerText = message;
         if (type === 'success') {
             icon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
-            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
+            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 text-xs";
         } else {
             icon.className = "fa-solid fa-triangle-exclamation text-rose-500 text-base";
-            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-rose-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 opacity-100 pointer-events-auto text-xs";
+            toast.className = "absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-rose-500/40 text-slate-100 px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center space-x-2 transition-all duration-300 text-xs";
         }
 
-        // Reduced dismissal window to 1.8 seconds for optimal layout speed
+        // Remove hidden classes and activate opacity + click pass-through
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'pointer-events-auto');
+
         toastTimeout = setTimeout(() => {
             hideToast();
         }, 1800);
     }
 
-    // Explicit and immediate toast dismissal
+    // Explicit and immediate toast dismissal removing conflicting classes
     function hideToast() {
-        let toast = document.getElementById('toast');
+        const toast = document.getElementById('toast');
         if (toast) {
-            toast.classList.add('opacity-0');
-            toast.classList.add('pointer-events-none');
+            toast.classList.remove('opacity-100', 'pointer-events-auto');
+            toast.classList.add('opacity-0', 'pointer-events-none');
         }
         if (toastTimeout) {
             clearTimeout(toastTimeout);
@@ -1124,8 +1162,8 @@
 
     function toggleFaq(id) {
         playSound('click');
-        let ans = document.getElementById(`faq-ans-${id}`);
-        let icon = document.getElementById(`faq-icon-${id}`);
+        const ans = document.getElementById(`faq-ans-${id}`);
+        const icon = document.getElementById(`faq-icon-${id}`);
         
         if (ans.classList.contains('hidden')) {
             ans.classList.remove('hidden');
@@ -1171,14 +1209,14 @@
     }
 
     function filterArticles() {
-        let searchQuery = document.getElementById('articleSearch').value.toLowerCase().trim();
-        let cards = document.querySelectorAll('.article-card');
+        const searchQuery = document.getElementById('articleSearch').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.article-card');
 
         cards.forEach(card => {
-            let type = card.getAttribute('data-type');
-            let kw = card.getAttribute('data-keywords').toLowerCase();
-            let matchesCategory = (activeCategory === 'all' || type === activeCategory);
-            let matchesSearch = kw.includes(searchQuery);
+            const type = card.getAttribute('data-type');
+            const kw = card.getAttribute('data-keywords').toLowerCase();
+            const matchesCategory = (activeCategory === 'all' || type === activeCategory);
+            const matchesSearch = kw.includes(searchQuery);
 
             if (matchesCategory && matchesSearch) {
                 card.style.display = 'block';
@@ -1217,7 +1255,7 @@
             btn.classList.add('text-slate-400', 'dark:text-slate-500');
         });
         
-        let navBtn = document.getElementById('nav-' + screenId);
+        const navBtn = document.getElementById('nav-' + screenId);
         if (navBtn) {
             navBtn.classList.remove('text-slate-400', 'dark:text-slate-500');
             navBtn.classList.add('text-amber-500');
@@ -1307,8 +1345,8 @@
             document.getElementById('quiz-question').style.display = "none";
             document.getElementById('quiz-timer-box').style.display = "none";
             
-            let resultBox = document.getElementById('quiz-result-box');
-            let desc = document.getElementById('quiz-result-desc');
+            const resultBox = document.getElementById('quiz-result-box');
+            const desc = document.getElementById('quiz-result-desc');
             resultBox.classList.remove('hidden');
             
             desc.innerHTML = (currentLang === 'hi') 
@@ -1320,19 +1358,19 @@
         document.getElementById('quiz-timer-box').style.display = "flex";
         
         // Fetch question via mapped shuffled indices
-        let realQuestionIndex = shuffledIndices[currentQuizIndex];
-        let activeQ = pool[realQuestionIndex];
+        const realQuestionIndex = shuffledIndices[currentQuizIndex];
+        const activeQ = pool[realQuestionIndex];
         
         document.getElementById('quiz-progress-text').innerText = t.quiz_progress + (currentQuizIndex + 1) + t.quiz_progress_of + QUIZ_SESSION_LENGTH;
         document.getElementById('quiz-question').innerText = activeQ.q;
         
-        let progressPercent = ((currentQuizIndex + 1) / QUIZ_SESSION_LENGTH) * 100;
+        const progressPercent = ((currentQuizIndex + 1) / QUIZ_SESSION_LENGTH) * 100;
         document.getElementById('quiz-bar').style.width = `${progressPercent}%`;
 
-        let optionsContainer = document.getElementById('quiz-options');
+        const optionsContainer = document.getElementById('quiz-options');
         optionsContainer.innerHTML = '';
         activeQ.o.forEach((opt, index) => {
-            let btn = document.createElement('button');
+            const btn = document.createElement('button');
             btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs text-slate-700 dark:text-slate-300 block hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-medium";
             btn.innerText = opt;
             btn.onclick = () => submitQuizAnswer(index);
@@ -1345,8 +1383,8 @@
     function submitQuizAnswer(selectedIndex) {
         clearInterval(quizTimer);
         const pool = quizData[currentLang];
-        let realQuestionIndex = shuffledIndices[currentQuizIndex];
-        let activeQ = pool[realQuestionIndex];
+        const realQuestionIndex = shuffledIndices[currentQuizIndex];
+        const activeQ = pool[realQuestionIndex];
         const t = dictionary[currentLang];
         
         if (selectedIndex === activeQ.ans) {
@@ -1378,10 +1416,10 @@
     }
 
     function runCalculation() {
-        let genre = document.getElementById('calcGenre').value;
+        const genre = document.getElementById('calcGenre').value;
         if (!genre) return;
-        let estPay = document.getElementById('estPay');
-        let estRisk = document.getElementById('estRisk');
+        const estPay = document.getElementById('estPay');
+        const estRisk = document.getElementById('estRisk');
         const res = calcData[currentLang].results[genre];
 
         estPay.innerText = res.pay;
@@ -1434,14 +1472,14 @@
         
         let num1 = Math.floor(Math.random() * 12) + 1;
         let num2 = Math.floor(Math.random() * 12) + 1;
-        let isCorrect = Math.random() >= 0.5;
+        const isCorrect = Math.random() >= 0.5;
         let result = 0;
 
         if (op === '+') {
             result = num1 + num2;
             if (!isCorrect) result += (Math.random() > 0.5 ? 2 : -2);
         } else if (op === '-') {
-            if (num1 < num2) { let temp = num1; num1 = num2; num2 = temp; }
+            if (num1 < num2) { const temp = num1; num1 = num2; num2 = temp; }
             result = num1 - num2;
             if (!isCorrect) result += (Math.random() > 0.5 ? 1 : -1);
         } else {
@@ -1502,7 +1540,7 @@
         document.getElementById('memory-best').innerText = memoryBestScore;
 
         // Double the emojis list to create 16 items (8 matching pairs)
-        let deck = [...emojis, ...emojis];
+        const deck = [...emojis, ...emojis];
         // Dynamic Shuffle
         deck.sort(() => Math.random() - 0.5);
 
@@ -1608,6 +1646,7 @@
     }
 
     window.onload = function() {
+        checkConnection(); // Perform initial network diagnostic
         renderAppText();
     }
 </script>
